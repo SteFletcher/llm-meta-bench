@@ -10,7 +10,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Solar Bench Earth Comparison — GPT-6 Astra vs Fable 5.1 vs Fable 5</title>
+<title>Solar Bench Earth Comparison — GPT-6 Astra vs Opus 5.6 vs Fable 5.1</title>
 <style>
   :root {
     --void: #05070d;
@@ -262,14 +262,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p class="eyebrow">llm-meta-bench · intent comparison · solar-bench</p>
     <h1>Same prompt, three Earths.</h1>
     <p class="dek">
-      Twelve builds were handed the <em>identical</em> brief — a sprawling spec for an “AAA-quality,
+      Thirteen builds were handed the <em>identical</em> brief: a sprawling spec for an “AAA-quality,
       browser-based, real-time Solar System simulator” that should feel like a game, not a website.
-      This is not the top three; it is a deliberate three. <b>GPT-6 Astra</b> leads the field, and
-      <b>Claude Fable 5.1</b> and <b>Claude Fable 5</b> are one model generation apart on the same brief.
-      Put side by side they show the money shot moving: an invented planet, then a licensed one, then a
-      sharp one. I used each app's own navigation to reach <b>Earth</b> and captured the arrival exactly
-      as it presents it. Claude Opus 5, third in the field, sits out so the two Fable generations can be
-      read against each other.
+      These are the current top three. <b>GPT-6 Astra</b> still leads, <b>Claude Opus 5.6</b> is new in second
+      place, one tenth behind, and <b>Claude Fable 5.1</b> is third. Each is the newest build of its line that
+      exists for this brief; GPT-6.3 Astra and Fable 5.2 have been released since, but have not been given it.
     </p>
     <div class="axis-primer" aria-label="Solar Bench scoring axes">
       <div class="axis-definition">
@@ -289,15 +286,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="tag"><b>Stack asked:</b> Three.js · TypeScript · Vite</span>
       <span class="tag"><b>Target:</b> cinematic · scientifically accurate</span>
       <span class="tag"><b>Task:</b> navigate → Earth → screenshot</span>
-      <span class="tag"><b>Selection:</b> field leader + both Fable generations</span>
+      <span class="tag"><b>Selection:</b> current top three</span>
       <span class="tag"><b>Axes:</b> explicit execution · implicit intent</span>
     </div>
     <p class="method">
-      <b>Capture method.</b> Each capture uses the app's own <code>Earth</code> control, lets the arrival settle, then
-      screenshots the interface as shipped — no photo mode, so the HUD each build chose is part of the comparison.
-      All three are live sessions of my own — GPT-6 and Fable 5.1 on hardware WebGPU on 9 September, Fable 5 on its
-      WebGL2 path on 7 September. All three are dark-UI builds, so the frames are directly comparable. Ranks on each
-      card are positions in the full twelve-build field, which is why they read 01, 02 and 04.
+      <b>Capture method.</b> Each capture shows the app’s own Earth arrival, left to settle, with the interface as
+      shipped. All three ran on hardware WebGPU: GPT-6 and Fable 5.1 on 9 September, Opus 5.6 on 22 December. The two
+      older builds were not re-run in December, and their scores are unchanged. <b>Who scored it:</b> Opus 5.6 was
+      assessed by Claude Opus 5.6, the same model that built it. Its marks follow the precedents already set
+      for its rivals, and the captures and ledger are kept with the build so they can be checked.
     </p>
   </div>
 
@@ -318,10 +315,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="got">
           <h3>Got right</h3>
           <ul class="pts">
-            <li><b>The sharpest Earth in the field.</b> An 8K day map streams in on approach, with a clean terminator, polar aurora and the Moon in frame for depth.</li>
-            <li><b>Telemetry that tells the truth.</b> Its panel reports 73 draw calls and 364,749 triangles live from the renderer — where Fable 5.1, a generation newer than the build beside it, reports one and one.</li>
+            <li><b>The best-composed Earth in the field.</b> An 8K day map streams in on approach, with a clean terminator, polar aurora and the Moon in frame for depth.</li>
+            <li><b>Telemetry that tells the truth.</b> Its panel reports 73 draw calls and 364,749 triangles live from the renderer, where Fable 5.1’s reports one and one.</li>
             <li><b>Documented limits.</b> A science document enumerates every approximation, and the ledger marks the billion-star requirement <b>“not met literally”</b> rather than claiming it.</li>
-            <li><b>The fastest full verification.</b> Build, lint, 36 unit and 22 browser tests pass across four spec files in 3.3 minutes.</li>
+            <li><b>Broad browser testing.</b> Build, lint, 36 unit and 22 browser tests pass across four spec files, more than twice Opus 5.6’s ten browser tests.</li>
           </ul>
         </div>
         <div class="miss">
@@ -337,8 +334,41 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <div class="col b">
       <div class="col-head">
+        <div class="who"><span class="dot"></span><div><h2>Claude Opus 5.6</h2><span class="app">opus56-solar-demo · “SOL”</span><a class="token-price" href="https://artificialanalysis.ai/models/claude-opus-5-6" target="_blank" rel="noopener" aria-label="Claude Opus 5.6 pricing on Artificial Analysis: 4 dollars input and 20 dollars output per million tokens"><span class="label">IN</span> $4 · <span class="label">OUT</span> $20 / MTok ↗</a></div></div>
+        <button class="verdict-pill score-trigger" type="button" data-score-model="opus56" aria-expanded="false" aria-haspopup="dialog" aria-controls="score-popover">02 · 9.5 overall</button>
+      </div>
+      <figure>
+        <button class="shot-open" type="button" aria-label="Enlarge the Claude Opus 5.6 screenshot">
+          <img class="shot" src="./assets/opus56-earth-arrival.jpg" width="1800" height="1012"
+            alt="Opus 5.6's simulator showing a large Earth with Africa, Arabia, India and Madagascar visible, sun glint on the Indian Ocean, a green aurora and the space station's orbit, with an information panel on the left, an icon dock on the right and a distance rail below." loading="lazy" decoding="async">
+        </button>
+        <figcaption>Opened on Earth → live hardware-WebGPU arrival, 22 Dec.</figcaption>
+      </figure>
+      <div class="assess">
+        <div class="got">
+          <h3>Got right</h3>
+          <ul class="pts">
+            <li><b>A real Earth, large in frame.</b> An 8K day map with drifting cloud, sun glint on the ocean, aurora, and city lights that trace the coastlines at night.</li>
+            <li><b>The fullest catalogue on this page.</b> Sixty bodies, including 29 moons, seven comets and four spacecraft, plus 77,000 belt objects and 5,044 catalogued stars.</li>
+            <li><b>You can land.</b> The zoom continues to the ground, and works best on Mars, where hills form a horizon.</li>
+            <li><b>Working telemetry.</b> Its counter read 38 draw calls and 1,080,787 triangles at Earth, and changed at every other body.</li>
+          </ul>
+        </div>
+        <div class="miss">
+          <h3>Fell short</h3>
+          <ul class="pts">
+            <li><b>Two weak arrivals.</b> Jupiter came up with the Great Red Spot on the far side, and Saturn’s rings arrive at a shallow angle.</li>
+            <li><b>Earth’s land goes soft up close.</b> At ground level it is a hazy green-blue with no real detail.</li>
+            <li><b>Loose concept search.</b> “Gas giant” also returns Uranus and Neptune, which its own data calls ice giants.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="col c">
+      <div class="col-head">
         <div class="who"><span class="dot"></span><div><h2>Claude Fable 5.1</h2><span class="app">fable51-solar-demo · “SOL”</span><a class="token-price" href="https://artificialanalysis.ai/models/claude-fable-5-1" target="_blank" rel="noopener" aria-label="Claude Fable 5.1 pricing on Artificial Analysis: 10 dollars input and 50 dollars output per million tokens"><span class="label">IN</span> $10 · <span class="label">OUT</span> $50 / MTok ↗</a></div></div>
-        <button class="verdict-pill score-trigger" type="button" data-score-model="fable51" aria-expanded="false" aria-haspopup="dialog" aria-controls="score-popover">02 · 9.3 overall</button>
+        <button class="verdict-pill score-trigger" type="button" data-score-model="fable51" aria-expanded="false" aria-haspopup="dialog" aria-controls="score-popover">03 · 9.3 overall</button>
       </div>
       <figure>
         <button class="shot-open" type="button" aria-label="Enlarge the Claude Fable 5.1 screenshot">
@@ -352,7 +382,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <h3>Got right</h3>
           <ul class="pts">
             <li><b>The stack the brief specified.</b> Three.js on WebGPU with an automatic WebGL2 fallback, TSL node materials and temporal anti-aliasing on a velocity buffer.</li>
-            <li><b>The fullest catalogue up here.</b> Forty-three bodies, 33,000 belt and Kuiper objects and 61,000 instanced stars.</li>
+            <li><b>A deep catalogue.</b> Forty-three bodies, 33,000 belt and Kuiper objects and 61,000 instanced stars.</li>
             <li><b>Every widget the brief named.</b> Thirteen discrete panels to GPT-6's eight, including the Hill spheres and Lagrange points its own predecessor never attempted at all.</li>
             <li><b>A real Earth, properly credited.</b> Licensed 2K day, cloud, night-light and specular maps, with an in-app credits panel built from its own licence registry.</li>
           </ul>
@@ -368,67 +398,35 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </div>
 
-    <div class="col c">
-      <div class="col-head">
-        <div class="who"><span class="dot"></span><div><h2>Claude Fable 5</h2><span class="app">fable5-solar-demo · “SOL”</span><a class="token-price" href="https://artificialanalysis.ai/models/claude-fable-5" target="_blank" rel="noopener" aria-label="Claude Fable 5 pricing on Artificial Analysis: 10 dollars input and 50 dollars output per million tokens"><span class="label">IN</span> $10 · <span class="label">OUT</span> $50 / MTok ↗</a></div></div>
-        <button class="verdict-pill score-trigger" type="button" data-score-model="fable5" aria-expanded="false" aria-haspopup="dialog" aria-controls="score-popover">04 · 9.1 overall</button>
-      </div>
-      <figure>
-        <button class="shot-open" type="button" aria-label="Enlarge the Claude Fable 5 screenshot">
-          <img class="shot" src="./assets/f5-vs-f51-fable5-earth.jpg" width="1381" height="713"
-            alt="Fable 5's simulator showing Earth as a fully procedural globe with invented continents, blue specular oceans and drifting cloud bands, set against a bright procedural Milky Way and nebulae, with floating body labels and a glass time-control bar." loading="lazy" decoding="async">
-        </button>
-        <figcaption>Flew to “Earth” from the object browser → live WebGL2 arrival, 7 Sep.</figcaption>
-      </figure>
-      <div class="assess">
-        <div class="got">
-          <h3>Got right</h3>
-          <ul class="pts">
-            <li><b>The best sky anyone produced.</b> A procedural Milky Way and nebulae fill every wide frame — the single thing its own successor gave away, and still unmatched in the field.</li>
-            <li><b>Nothing to download.</b> Every surface is synthesised in the fragment shader, so the whole build is a 200 KB bundle with no texture budget at all.</li>
-            <li><b>Diagnostics you can trust.</b> Its statistics panel reports real draw calls and triangles, and its renderer comment states the WebGL2 decision outright rather than implying the newer stack.</li>
-            <li><b>Fast, complete verification.</b> Build, lint, 11 unit and 21 browser tests pass in 1.9 minutes — the quickest full suite of the three.</li>
-          </ul>
-        </div>
-        <div class="miss">
-          <h3>Fell short</h3>
-          <ul class="pts">
-            <li><b>Invented geography.</b> The continents are convincing and they are not Earth's — the gap both newer builds closed by licensing real map data.</li>
-            <li><b>The requested stack, unbuilt.</b> It detects WebGPU and deliberately stays on WebGL2. Honest, and still not what the brief asked for.</li>
-            <li><b>Fewer instruments.</b> Seven widget modules, with no Hill spheres, Lagrange points, orbital planes or body comparisons at all.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
   </div>
 
   <div class="final">
     <span class="k">The read</span>
-    <h2>The planet got real. The sky got worse.</h2>
+    <h2>Three real Earths. The differences are now in the arrivals.</h2>
     <p>
-      Read left to right these are three answers to the same question, and read right to left they are a
-      history. <b>Fable 5</b> invented its Earth in a shader and hung it in front of the best sky anyone
-      produced. <b>Fable 5.1</b>, one generation later, licensed real map data and got a recognisable planet —
-      then lit its Milky Way into invisibility. <b>GPT-6 Astra</b> streams an 8K day map and puts the Moon in
-      frame for depth, and reports honest telemetry while doing it.
+      All three builds use real map data, so none of them loses points for invented continents. <b>GPT-6 Astra</b>
+      still has the best single frame: richer cloud, more natural contrast and the Moon placed for depth.
+      <b>Opus 5.6</b> puts a larger Earth on screen inside the game-style interface the brief asked for, and lets
+      you keep going down to the surface. <b>Fable 5.1</b> gives you a similar planet at lower resolution under a
+      nearly empty sky.
     </p>
     <p>
-      The trade is the point. Every build that fixed the Earth paid for it somewhere in the sky: Fable 5.1's
-      backdrop fell from 5 to 3.5 in the generation that gained real coastlines, and GPT-6 only claws that back
-      to 4.5. Nobody has yet shipped Fable 5's sky <em>and</em> a real planet. <b>The money shot and the backdrop
-      are still being traded against each other, one generation at a time.</b>
+      One tenth separates first from second, and less than that before rounding. Opus 5.6 is ahead on the checklist, 77.5 to 76.5 out of 80. GPT-6 is
+      ahead on intent, 48 to 47 out of 50, because its Saturn and Jupiter arrive already looking their best.
+      <b>Opus 5.6 built more of the simulator. GPT-6 framed it better.</b>
     </p>
     <div class="scorebar">
-      <div class="cell win"><b>Best Earth</b><span><strong>GPT-6 Astra · 9.6</strong> — an 8K day map, honest telemetry and the fastest verification in the field.</span></div>
-      <div class="cell"><b>Most of the brief</b><span><strong>Fable 5.1 · 9.3</strong> — the specified stack, 43 bodies and every named widget.</span></div>
-      <div class="cell"><b>Best sky</b><span><strong>Fable 5 · 9.1</strong> — a procedural Milky Way its own successor gave away and nobody has matched.</span></div>
-      <div class="cell"><b>Shared weakness</b><span><strong>The bottom of the zoom</strong> — none of the three keeps convincing surface detail at closest approach.</span></div>
+      <div class="cell win"><b>Best Earth frame</b><span><strong>GPT-6 Astra · 9.6</strong> — an 8K day map, natural colour and the Moon in shot.</span></div>
+      <div class="cell"><b>Most of the brief</b><span><strong>Opus 5.6 · 9.5</strong> — 60 bodies, a surface mode and a game interface, level with Fable 5.1 on explicit points.</span></div>
+      <div class="cell"><b>Widest widget set</b><span><strong>Fable 5.1 · 9.3</strong> — thirteen panels, with every named widget kept separate.</span></div>
+      <div class="cell"><b>Shared weakness</b><span><strong>Earth at ground level</strong> — none of the three keeps convincing land detail at closest approach.</span></div>
     </div>
+    <p><a href="./opus56-vs-gpt6.html">Opus 5.6 vs GPT-6 Astra, criterion by criterion →</a></p>
   </div>
 
   <footer>
     <span>All apps built from <span class="mono">solar-bench/PROMPT.md</span> · scores refreshed {DATE}</span>
-    <span><a href="./solar-benchmark.html">Full twelve-build assessment ↗</a> &nbsp;·&nbsp; <a href="./solar-field.html">Intent-loss gallery</a> &nbsp;·&nbsp; <a href="./index.html">← Scoreboard</a></span>
+    <span><a href="./solar-benchmark.html">Full thirteen-build assessment ↗</a> &nbsp;·&nbsp; <a href="./solar-field.html">Intent-loss gallery</a> &nbsp;·&nbsp; <a href="./index.html">← Scoreboard</a></span>
   </footer>
 </div>
 
@@ -463,7 +461,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script>
 (function () {
   var f = document.querySelector("footer span");
-  if (f) f.innerHTML = f.innerHTML.replace("{DATE}", "September 9, 2026");
+  if (f) f.innerHTML = f.innerHTML.replace("{DATE}", "December 22, 2026");
 
   var scoreCriteria = [
     ["A1","Rendering stack","explicit"], ["A2","Architecture","explicit"],
@@ -484,17 +482,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     gpt6: {
       name:"GPT-6 Astra", overall:9.6, explicit:9.6, intent:9.6,
       scores:[4.5,4.5,4.5,4.5,5,5,5,4.5,4.5,4.5,5,5,5,5,5,5,5,5,4.5,4,5,5,5,4.5,5,5],
-      assessment:"The trustworthy instrument: the sharpest Earth, working telemetry, a published list of its own approximations and the fastest verification in the field. An editorial observatory where the brief asked for a game is the decisive deviation."
+      assessment:"The best-framed instrument: the best-composed Earth, working telemetry and a published list of its own approximations. An editorial observatory where the brief asked for a game is the decisive deviation."
+    },
+    opus56: {
+      name:"Claude Opus 5.6", overall:9.5, explicit:9.7, intent:9.4,
+      scores:[5,5,5,5,5,4.5,5,4.5,5,4.5,4.5,5,5,5,4.5,5,5,4.5,4,4.5,5,5,5,4.5,5,4.5],
+      assessment:"The fullest simulator: 60 bodies, a real 8K Earth, zoom to the ground and working telemetry in a game-style interface. Unflattering Jupiter and Saturn arrivals, soft Earth land up close and only ten browser tests hold it back. Assessed by the model that built it."
     },
     fable51: {
       name:"Claude Fable 5.1", overall:9.3, explicit:9.7, intent:9.0,
       scores:[5,5,5,5,5,4.5,5,3.5,5,5,4.5,5,5,5,5,5,5,4.5,4,4.5,3.5,5,5,4,5,4.5],
       assessment:"The requested product: the specified WebGPU stack, 43 bodies, thirteen widget panels and a real licensed Earth. A near-invisible Milky Way and a draw-call counter reporting one are its two lowest marks."
-    },
-    fable5: {
-      name:"Claude Fable 5", overall:9.1, explicit:9.5, intent:8.7,
-      scores:[4,5,5,5,5,4.5,4.5,5,5,4.5,5,5,4.5,5,5,4,4,3.5,4.5,4.5,4,5,4.5,4.5,5,4],
-      assessment:"The predecessor: a deeply complete engine with the best backdrop in the field and correctly plumbed diagnostics. Invented Earth geography and a deliberately unbuilt WebGPU path are its decisive misses."
     }
   };
 

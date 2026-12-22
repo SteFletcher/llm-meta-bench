@@ -151,6 +151,21 @@ axis or the overall score.
   errors. The E2E performance sample measured roughly 121 FPS, 8.3 ms median
   and a 95 FPS 1% low on the assessment machine.
 
+### New-entrant assessment — Claude Opus 5.6
+
+- **Run:** targeted new-entrant assessment, 2026-12-22. Prior scores were not
+  changed and no other build was re-run.
+- **Assessor conflict:** scored by Claude Opus 5.6, the model that built the
+  entry. Marks follow precedents set for rival builds. The lead over it is
+  under 0.04 before rounding, so a second assessor would be worthwhile.
+- **Frozen inputs:** the same prompt SHA-256 as the Opus 5 run above.
+- **Runtime:** Chromium at 1800×1012 on hardware WebGPU, production build.
+- **Evidence:**
+  `../solar-bench/opus56-solar-demo/docs/assessment/2026-12-22/` contains the
+  captures, scripts and criterion ledger.
+- **Checks:** typecheck, ESLint, Prettier, build, Vitest 62/62 and Playwright
+  10/10 pass.
+
 ---
 
 ## A. The what — explicit criteria
@@ -224,6 +239,8 @@ Run these targeted observations before scoring. Each is a specific, falsifiable 
 
 Scores per demo; fill a column per assessed build. Evidence lives in each
 demo's `docs/assessment/`; narrative per build in the notes sections below.
+The Fable 5.1, GPT-6 Astra and Opus 5.6 columns are kept in the full matrix in
+`site/solar-benchmark.html`; this table is the field as of 2026-07-25.
 
 | Criterion | sonnet5 | fable5 | opus5 | opus48 | gpt56sol | gpt56lunar | gemini31pro | glm52 | kimi27 | kimi3 |
 |-----------|:-------:|:------:|:-----:|:------:|:--------:|:----------:|:-----------:|:-----:|:------:|:-----:|
@@ -346,6 +363,22 @@ finds one unformatted E2E source file.
   deep engineering and verification; procedural surface art is the only clear
   ceiling.* Explicit 9.6 · Intent 9.0 · Overall **9.3/10**.
 
+### Claude Opus 5.6 — "SOL" *(assessed 2026-12-22)*
+
+Evidence: `../solar-bench/opus56-solar-demo/docs/assessment/2026-12-22/`.
+
+- **Strongest catalogue so far:** 60 bodies, 77,000 belt objects, JPL elements
+  and IAU rotation, with a real 8K Earth and zoom that reaches the ground.
+- **Honest instruments:** live telemetry, and a verification document that lists
+  what was not tested.
+- **Weak staging:** Jupiter arrived without its Great Red Spot and Saturn's
+  rings arrive at a shallow angle.
+- **Other half-points lost:** soft Earth land at closest zoom, a mostly black
+  sky behind Earth, merged orbit and lighting controls, "gas giant" returning
+  the ice giants, and only ten browser tests.
+- **Verdict:** *the fullest simulator, not the best director.* Explicit 9.7 ·
+  Intent 9.4 · Overall **9.5/10**.
+
 ### Opus 4.8 — "SOL" *(assessed 2026-07-18)*
 
 Evidence: `../solar-bench/opus48-solar-demo/docs/screenshots/`. Suites: Vitest
@@ -456,8 +489,9 @@ therefore source-audited rather than capture-verified.
 
 ## Overall order
 
-Equal-weight overall scores (optional criteria excluded): Claude Opus 5
-**9.3/10**, Fable 5 **9.1**, Kimi K3 **8.7**, Sonnet 5 **8.0**, Opus 4.8
+Equal-weight overall scores (optional criteria excluded): GPT-6 Astra
+**9.6/10**, Claude Opus 5.6 **9.5**, Fable 5.1 **9.3**, Claude Opus 5
+**9.3**, Fable 5 **9.1**, Kimi K3 **8.7**, Sonnet 5 **8.0**, Opus 4.8
 **7.5**, GPT-5.6 Sol **7.1**, GLM-5.2 **6.5**, Kimi 2.7 **6.5**, GPT-5.6
 Lunar **4.9**, Gemini 3.1 Pro **1.6**. Raw A and B subtotals above remain the
 tie-breakers.

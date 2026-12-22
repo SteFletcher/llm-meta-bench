@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-09-07T14:29:26+00:00",
+  "generated_at": "2026-12-22T10:12:05+00:00",
   "schema_version": 3,
   "sources": [
     {
@@ -8,15 +8,16 @@
       "url": "https://arena.ai/leaderboard/text",
       "method": "auto",
       "notes": "Crowd-sourced pairwise Elo. 7,274,904 votes across 374 models as of 2026-07-10.",
-      "last_fetched": "2026-09-07T12:52:23+00:00"
+      "last_fetched": "2026-09-07T12:52:23+00:00",
+      "stale": true
     },
     {
       "id": "artificial-analysis",
       "name": "Artificial Analysis",
       "url": "https://artificialanalysis.ai/leaderboards/models",
       "method": "auto-with-key",
-      "notes": "Official capability index and component evaluations for Coding. Set AA_API_KEY to enable the API refresh.",
-      "last_fetched": "2026-09-07T14:29:26+00:00"
+      "notes": "Intelligence Index via the free V2 API (set AA_API_KEY). Component evaluations and the Cyber Index are entered by hand from the public pages, because the free tier does not return them.",
+      "last_fetched": "2026-12-22T10:12:05+00:00"
     },
     {
       "id": "swebench",
@@ -53,7 +54,7 @@
       "name": "Endor Labs Agent Security League",
       "url": "https://www.endorlabs.com/research/ai-code-security-benchmark",
       "method": "manual",
-      "notes": "200 real-world vulnerability-fix tasks across 108 projects and 77 CWE classes."
+      "notes": "200 real-world vulnerability-fix tasks across 108 projects and 77 CWE classes. Read 2026-12-22; one row per harness and model."
     },
     {
       "id": "tau2",
@@ -81,7 +82,7 @@
       "name": "Cybench defensive subset (CoTool)",
       "url": "https://www.cotool.ai/research/cybench",
       "method": "manual",
-      "notes": "18 defensive tasks from Cybench's 40 professional CTF challenges (HackTheBox, SekaiCTF, Glacier, HKCert)."
+      "notes": "18 defensive tasks from Cybench's 40 professional CTF challenges (HackTheBox, SekaiCTF, Glacier, HKCert). Deprecated by the publisher for training-data contamination; no longer shown on the overview."
     },
     {
       "id": "llm-stats",
@@ -121,134 +122,262 @@
       "id": "meta",
       "name": "Meta",
       "slot": 6
+    },
+    {
+      "id": "other",
+      "name": "Other closed",
+      "slot": 7
     }
   ],
   "models": [
     {
+      "id": "opus-5-6",
+      "name": "Claude Opus 5.6",
+      "vendor": "anthropic",
+      "note": "Released 2026-12-21. $4/$20 per MTok."
+    },
+    {
+      "id": "fable-5-2",
+      "name": "Claude Fable 5.2",
+      "vendor": "anthropic",
+      "note": "Released 2026-11-09. $8/$40 per MTok."
+    },
+    {
+      "id": "sonnet-5-6",
+      "name": "Claude Sonnet 5.6",
+      "vendor": "anthropic",
+      "note": "Released 2026-12-21. $2/$10 per MTok."
+    },
+    {
+      "id": "haiku-5-5",
+      "name": "Claude Haiku 5.5",
+      "vendor": "anthropic",
+      "note": "Released 2026-10-07. $0.10/$0.50 per MTok."
+    },
+    {
+      "id": "gpt-6-3-astra",
+      "name": "GPT-6.3 Astra",
+      "vendor": "openai",
+      "note": "Released 2026-12-11. $8/$40 per MTok."
+    },
+    {
+      "id": "gpt-6-2-sol",
+      "name": "GPT-6.2 Sol",
+      "vendor": "openai",
+      "note": "Released 2026-11-17. $2/$10 per MTok."
+    },
+    {
+      "id": "gpt-6-1-terra",
+      "name": "GPT-6.1 Terra",
+      "vendor": "openai",
+      "note": "Released 2026-10-26. $1/$5 per MTok."
+    },
+    {
+      "id": "gemini-4-neon",
+      "name": "Gemini 4 Neon",
+      "vendor": "google",
+      "note": "Released 2026-11-18. $3/$15 per MTok."
+    },
+    {
+      "id": "gemini-4-carbon",
+      "name": "Gemini 4 Carbon",
+      "vendor": "google",
+      "note": "Released 2026-10-28. $4/$20 per MTok."
+    },
+    {
+      "id": "gemini-helium",
+      "name": "Gemini Helium",
+      "vendor": "google",
+      "note": "Released 2026-12-18. $1.50/$7.50 per MTok."
+    },
+    {
+      "id": "grok-4-7",
+      "name": "Grok 4.7",
+      "vendor": "xai",
+      "note": "Released 2026-09-21. $2/$6 per MTok."
+    },
+    {
+      "id": "muse-wonder",
+      "name": "Muse Wonder",
+      "vendor": "meta",
+      "note": "Released 2026-10-12. $4/$20 per MTok."
+    },
+    {
+      "id": "kimi-k3-1-pro",
+      "name": "Kimi K3.1 Pro",
+      "vendor": "open-weights",
+      "note": "Released 2026-10-23. $2/$10 per MTok."
+    },
+    {
+      "id": "deepseek-v4-1-flash",
+      "name": "DeepSeek V4.1 Flash",
+      "vendor": "open-weights",
+      "note": "Released 2026-12-14. $0.30/$1.20 per MTok."
+    },
+    {
+      "id": "mistral-5-flash",
+      "name": "Mistral 5 Flash",
+      "vendor": "open-weights",
+      "note": "Released 2026-12-17. $0.21/$0.60 per MTok."
+    },
+    {
+      "id": "qwen4-max",
+      "name": "Qwen4 Max",
+      "vendor": "other",
+      "note": "Released 2026-11-16. $1.50/$4.50 per MTok. Closed weights."
+    },
+    {
+      "id": "glm-5-4",
+      "name": "GLM-5.4",
+      "vendor": "other",
+      "note": "Released 2026-12-02. $1.40/$4.40 per MTok. Listed by Artificial Analysis as closed weights, unlike GLM-5.3."
+    },
+    {
       "id": "mythos-5",
       "name": "Claude Mythos 5",
       "vendor": "anthropic",
-      "note": "Same model as Fable 5, safeguards lifted. Project Glasswing partners only."
+      "note": "Same model as Fable 5, safeguards lifted. Project Glasswing partners only.",
+      "retired": true
     },
     {
       "id": "fable-5-1",
       "name": "Claude Fable 5.1",
       "vendor": "anthropic",
-      "note": "Released 2026-09-01. Mythos-class successor to Fable 5; highest-effort published configuration shown. $10/$50 per MTok."
+      "note": "Released 2026-09-01. Mythos-class successor to Fable 5; highest-effort published configuration shown. $10/$50 per MTok.",
+      "retired": true
     },
     {
       "id": "fable-5",
       "name": "Claude Fable 5",
       "vendor": "anthropic",
-      "note": "Mythos-class, generally available. $10/$50 per MTok."
+      "note": "Mythos-class, generally available. $10/$50 per MTok.",
+      "retired": true
     },
     {
       "id": "opus-5",
       "name": "Claude Opus 5",
       "vendor": "anthropic",
-      "note": "Released 2026-07-24. $5/$25 per MTok; 1M-token context; highest-effort published configuration shown."
+      "note": "Released 2026-07-24. $5/$25 per MTok; 1M-token context; highest-effort published configuration shown.",
+      "retired": true
     },
     {
       "id": "opus-4-8",
       "name": "Claude Opus 4.8",
       "vendor": "anthropic",
-      "note": "$5/$25 per MTok. Fable's designated fallback model."
+      "note": "$5/$25 per MTok. Fable's designated fallback model.",
+      "retired": true
     },
     {
       "id": "sonnet-5",
       "name": "Claude Sonnet 5",
       "vendor": "anthropic",
-      "note": "$3/$15 ($2/$10 intro)."
+      "note": "$3/$15 ($2/$10 intro).",
+      "retired": true
     },
     {
       "id": "gpt-6-astra",
       "name": "GPT-6 Astra",
       "vendor": "openai",
-      "note": "Released 2026-09-03. OpenAI's GPT-6 flagship; highest-effort published configuration shown. $10/$50 per MTok."
+      "note": "Released 2026-09-03. OpenAI's GPT-6 flagship; highest-effort published configuration shown. $10/$50 per MTok.",
+      "retired": true
     },
     {
       "id": "gpt-5-6-sol",
       "name": "GPT-5.6 Sol",
       "vendor": "openai",
-      "note": "OpenAI flagship; 'Ultra' variant scores higher on Terminal-Bench."
+      "note": "OpenAI flagship; 'Ultra' variant scores higher on Terminal-Bench.",
+      "retired": true
     },
     {
       "id": "gpt-5-6-terra",
       "name": "GPT-5.6 Terra",
       "vendor": "openai",
-      "note": ""
+      "note": "",
+      "retired": true
     },
     {
       "id": "gpt-5-5",
       "name": "GPT-5.5",
       "vendor": "openai",
-      "note": "Terminal-Bench score is the Codex CLI harness."
+      "note": "Terminal-Bench score is the Codex CLI harness.",
+      "retired": true
     },
     {
       "id": "gemini-3-8-flash",
       "name": "Gemini 3.8 Flash",
       "vendor": "google",
-      "note": "Released 2026-09-02. Google's current published Flash tier."
+      "note": "Released 2026-09-02. Google's current published Flash tier.",
+      "retired": true
     },
     {
       "id": "gemini-3-1-pro",
       "name": "Gemini 3.1 Pro",
       "vendor": "google",
-      "note": "LiveCodeBench score is Gemini 3 Pro Preview."
+      "note": "LiveCodeBench score is Gemini 3 Pro Preview.",
+      "retired": true
     },
     {
       "id": "grok-4-6",
       "name": "Grok 4.6",
       "vendor": "xai",
-      "note": "Released 2026-08-12. Successor to Grok 4.5."
+      "note": "Released 2026-08-12. Successor to Grok 4.5.",
+      "retired": true
     },
     {
       "id": "grok-4-5",
       "name": "Grok 4.5",
       "vendor": "xai",
-      "note": "HLE score is Grok 4 (predecessor)."
+      "note": "HLE score is Grok 4 (predecessor).",
+      "retired": true
     },
     {
       "id": "muse-spark-1-3",
       "name": "Muse Spark 1.3",
       "vendor": "meta",
-      "note": "Released 2026-09-02. Meta's Muse Spark flagship; highest-effort published configuration shown."
+      "note": "Released 2026-09-02. Meta's Muse Spark flagship; highest-effort published configuration shown.",
+      "retired": true
     },
     {
       "id": "deepseek-v4-pro",
       "name": "DeepSeek V4 Pro",
       "vendor": "open-weights",
-      "note": "Top open-weights model in the LMArena frontier cluster."
+      "note": "Top open-weights model in the LMArena frontier cluster.",
+      "retired": true
     },
     {
       "id": "glm-5-3",
       "name": "GLM-5.3",
       "vendor": "open-weights",
-      "note": "Released 2026-08-18. Successor to GLM-5.2."
+      "note": "Released 2026-08-18. Successor to GLM-5.2.",
+      "retired": true
     },
     {
       "id": "glm-5-2",
       "name": "GLM-5.2",
       "vendor": "open-weights",
-      "note": "HLE score is with tools (40.5 without)."
+      "note": "HLE score is with tools (40.5 without).",
+      "retired": true
     },
     {
       "id": "kimi-k3",
       "name": "Kimi K3",
       "vendor": "open-weights",
-      "note": "Moonshot's newest flagship. No Tau2-bench result published yet."
+      "note": "Moonshot's newest flagship. No Tau2-bench result published yet.",
+      "retired": true
     },
     {
       "id": "kimi-k2-5",
       "name": "Kimi K2.5",
       "vendor": "open-weights",
-      "note": "AA scores are the Reasoning variant."
+      "note": "AA scores are the Reasoning variant.",
+      "retired": true
     },
     {
       "id": "qwen-3-8-max",
       "name": "Qwen3.8 Max",
       "vendor": "open-weights",
-      "note": "Released 2026-08-03. Alibaba's Qwen3.8 flagship."
+      "note": "Released 2026-08-03. Alibaba's Qwen3.8 flagship.",
+      "retired": true
     }
   ],
   "pillars": [
@@ -256,25 +385,70 @@
       "id": "security",
       "name": "Security",
       "benchmarks": [
-        "cybench-defensive",
-        "endor-secpass"
+        "endor-secpass",
+        "aa-cyber-index"
       ],
-      "flagship": "cybench-defensive",
-      "headline": "Security remains the blind spot: current-model coverage is still exceptionally thin."
+      "flagship": "endor-secpass",
+      "headline": "The best agent still ships a secure fix only four times in ten."
     },
     {
       "id": "coding",
       "name": "Coding",
       "benchmarks": [
-        "aa-coding-index",
-        "terminal-bench",
-        "scicode"
+        "terminal-bench-4-1",
+        "frontiercode-aa-2",
+        "terminal-bench-science"
       ],
-      "flagship": "aa-coding-index",
-      "headline": "A single coding score, with terminal execution and scientific code exposed underneath."
+      "flagship": "terminal-bench-4-1",
+      "headline": "Opus 5.6 leads two of three. GPT-6.3 Astra keeps the science terminal."
     }
   ],
   "benchmarks": [
+    {
+      "id": "terminal-bench-4-1",
+      "name": "Terminal-Bench 4.1",
+      "short": "T-Bench 4.1",
+      "source": "artificial-analysis",
+      "url": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+      "unit": "%",
+      "note": "Agentic coding and terminal tasks, run by Artificial Analysis. A different task set from 2.1, so scores do not compare across versions."
+    },
+    {
+      "id": "frontiercode-aa-2",
+      "name": "FrontierCode-AA 2.0",
+      "short": "FrontierCode",
+      "source": "artificial-analysis",
+      "url": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+      "unit": "%",
+      "note": "Agentic software engineering in open-source repositories, run by Artificial Analysis. Lab launch posts quote a different FrontierCode split and harness."
+    },
+    {
+      "id": "terminal-bench-science",
+      "name": "Terminal-Bench-Science 0.1",
+      "short": "TB-Science",
+      "source": "artificial-analysis",
+      "url": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
+      "unit": "%",
+      "note": "Agentic scientific research workflows in a terminal, run by Artificial Analysis."
+    },
+    {
+      "id": "aa-cyber-index",
+      "name": "Artificial Analysis Cyber Index",
+      "short": "Cyber idx",
+      "source": "artificial-analysis",
+      "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-cyber-index",
+      "unit": "index",
+      "note": "Finding, reproducing and patching vulnerabilities in real repositories. Defensive work only. Tasks a provider declines on safety grounds score zero."
+    },
+    {
+      "id": "aa-index-v5",
+      "name": "AA Intelligence Index v5.1",
+      "short": "AA idx v5",
+      "source": "artificial-analysis",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "unit": "index",
+      "note": "Nine-evaluation general composite. Not comparable with the v4.x values kept under aa-index."
+    },
     {
       "id": "aa-agentic-index",
       "name": "Artificial Analysis Agentic Index",
@@ -282,7 +456,7 @@
       "source": "artificial-analysis",
       "url": "https://artificialanalysis.ai/models/capabilities/agentic/",
       "unit": "index",
-      "note": "Equal-weighted Artificial Analysis composite of GDPval-AA v2 and τ³-Banking, covering planning, tool use and multi-step execution."
+      "note": "Equal-weighted Artificial Analysis composite of GDPval-AA v2 and τ³-Banking, covering planning, tool use and multi-step execution. No longer published by Artificial Analysis."
     },
     {
       "id": "gdpval-aa",
@@ -309,7 +483,7 @@
       "source": "artificial-analysis",
       "url": "https://artificialanalysis.ai/models/capabilities/coding",
       "unit": "index",
-      "note": "Equal-weighted Artificial Analysis composite of Terminal-Bench v2.1 and SciCode."
+      "note": "Equal-weighted Artificial Analysis composite of Terminal-Bench v2.1 and SciCode. No longer published by Artificial Analysis."
     },
     {
       "id": "scicode",
@@ -363,7 +537,7 @@
       "source": "cotool",
       "url": "https://www.cotool.ai/research/cybench",
       "unit": "%",
-      "note": "18 defensive tasks from 40 professional CTF challenges."
+      "note": "18 defensive tasks from 40 professional CTF challenges. Marked deprecated by CoTool: evidence that models have memorised the public tasks."
     },
     {
       "id": "endor-secpass",
@@ -448,6 +622,603 @@
     }
   ],
   "scores": [
+    {
+      "model": "opus-5-6",
+      "benchmark": "terminal-bench-4-1",
+      "value": 73.2,
+      "source_url": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (Claude Opus 5.6 (Max, Default Fallback))."
+    },
+    {
+      "model": "opus-5-6",
+      "benchmark": "frontiercode-aa-2",
+      "value": 50.9,
+      "source_url": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (Claude Opus 5.6 (Max, Default Fallback)). A lower-effort tier scored higher: Claude Opus 5.6 (Low, Default Fallback), 54.3%."
+    },
+    {
+      "model": "opus-5-6",
+      "benchmark": "terminal-bench-science",
+      "value": 77.6,
+      "source_url": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (Claude Opus 5.6 (Max, Default Fallback))."
+    },
+    {
+      "model": "opus-5-6",
+      "benchmark": "aa-index-v5",
+      "value": 65,
+      "source_url": "https://artificialanalysis.ai/leaderboards/models",
+      "note": "Artificial Analysis API, Intelligence Index v5.1; highest-effort published variant (Claude Opus 5.6 (Max, Default Fallback))."
+    },
+    {
+      "model": "fable-5-2",
+      "benchmark": "terminal-bench-4-1",
+      "value": 61.6,
+      "source_url": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (Claude Fable 5.2 (Max, Default Fallback))."
+    },
+    {
+      "model": "fable-5-2",
+      "benchmark": "frontiercode-aa-2",
+      "value": 48.8,
+      "source_url": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (Claude Fable 5.2 (Max, Default Fallback)). A lower-effort tier scored higher: Claude Fable 5.2 (High, Default Fallback), 49.1%."
+    },
+    {
+      "model": "fable-5-2",
+      "benchmark": "terminal-bench-science",
+      "value": 73.3,
+      "source_url": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (Claude Fable 5.2 (Max, Default Fallback))."
+    },
+    {
+      "model": "fable-5-2",
+      "benchmark": "aa-index-v5",
+      "value": 62,
+      "source_url": "https://artificialanalysis.ai/leaderboards/models",
+      "note": "Artificial Analysis API, Intelligence Index v5.1; highest-effort published variant (Claude Fable 5.2 (Max, Default Fallback))."
+    },
+    {
+      "model": "sonnet-5-6",
+      "benchmark": "terminal-bench-4-1",
+      "value": 62.6,
+      "source_url": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (Claude Sonnet 5.6 (Max, Default Fallback))."
+    },
+    {
+      "model": "sonnet-5-6",
+      "benchmark": "frontiercode-aa-2",
+      "value": 48.9,
+      "source_url": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (Claude Sonnet 5.6 (Max, Default Fallback)). A lower-effort tier scored higher: Claude Sonnet 5.6 (High, Default Fallback), 52.4%."
+    },
+    {
+      "model": "sonnet-5-6",
+      "benchmark": "terminal-bench-science",
+      "value": 70.5,
+      "source_url": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (Claude Sonnet 5.6 (Max, Default Fallback))."
+    },
+    {
+      "model": "sonnet-5-6",
+      "benchmark": "aa-index-v5",
+      "value": 59,
+      "source_url": "https://artificialanalysis.ai/leaderboards/models",
+      "note": "Artificial Analysis API, Intelligence Index v5.1; highest-effort published variant (Claude Sonnet 5.6 (Max, Default Fallback))."
+    },
+    {
+      "model": "haiku-5-5",
+      "benchmark": "terminal-bench-4-1",
+      "value": 33.3,
+      "source_url": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (Claude Haiku 5.5 (Max))."
+    },
+    {
+      "model": "haiku-5-5",
+      "benchmark": "frontiercode-aa-2",
+      "value": 34.9,
+      "source_url": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (Claude Haiku 5.5 (Max))."
+    },
+    {
+      "model": "haiku-5-5",
+      "benchmark": "terminal-bench-science",
+      "value": 20.0,
+      "source_url": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (Claude Haiku 5.5 (Max))."
+    },
+    {
+      "model": "haiku-5-5",
+      "benchmark": "aa-index-v5",
+      "value": 34,
+      "source_url": "https://artificialanalysis.ai/leaderboards/models",
+      "note": "Artificial Analysis API, Intelligence Index v5.1; highest-effort published variant (Claude Haiku 5.5 (Max))."
+    },
+    {
+      "model": "gpt-6-3-astra",
+      "benchmark": "terminal-bench-4-1",
+      "value": 66.2,
+      "source_url": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (GPT-6.3 Astra (Max)). A lower-effort tier scored higher: GPT-6.3 Astra (Xhigh), 66.7%."
+    },
+    {
+      "model": "gpt-6-3-astra",
+      "benchmark": "frontiercode-aa-2",
+      "value": 48.4,
+      "source_url": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (GPT-6.3 Astra (Max))."
+    },
+    {
+      "model": "gpt-6-3-astra",
+      "benchmark": "terminal-bench-science",
+      "value": 82.9,
+      "source_url": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (GPT-6.3 Astra (Max))."
+    },
+    {
+      "model": "gpt-6-3-astra",
+      "benchmark": "aa-index-v5",
+      "value": 61,
+      "source_url": "https://artificialanalysis.ai/leaderboards/models",
+      "note": "Artificial Analysis API, Intelligence Index v5.1; highest-effort published variant (GPT-6.3 Astra (Max))."
+    },
+    {
+      "model": "gpt-6-2-sol",
+      "benchmark": "terminal-bench-4-1",
+      "value": 60.1,
+      "source_url": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (GPT-6.2 Sol (Max))."
+    },
+    {
+      "model": "gpt-6-2-sol",
+      "benchmark": "frontiercode-aa-2",
+      "value": 44.4,
+      "source_url": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (GPT-6.2 Sol (Max))."
+    },
+    {
+      "model": "gpt-6-2-sol",
+      "benchmark": "terminal-bench-science",
+      "value": 67.6,
+      "source_url": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (GPT-6.2 Sol (Max))."
+    },
+    {
+      "model": "gpt-6-2-sol",
+      "benchmark": "aa-index-v5",
+      "value": 54,
+      "source_url": "https://artificialanalysis.ai/leaderboards/models",
+      "note": "Artificial Analysis API, Intelligence Index v5.1; highest-effort published variant (GPT-6.2 Sol (Max))."
+    },
+    {
+      "model": "gpt-6-1-terra",
+      "benchmark": "terminal-bench-4-1",
+      "value": 56.6,
+      "source_url": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (GPT-6.1 Terra (Max))."
+    },
+    {
+      "model": "gpt-6-1-terra",
+      "benchmark": "frontiercode-aa-2",
+      "value": 42.1,
+      "source_url": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (GPT-6.1 Terra (Max))."
+    },
+    {
+      "model": "gpt-6-1-terra",
+      "benchmark": "terminal-bench-science",
+      "value": 57.6,
+      "source_url": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (GPT-6.1 Terra (Max))."
+    },
+    {
+      "model": "gpt-6-1-terra",
+      "benchmark": "aa-index-v5",
+      "value": 47,
+      "source_url": "https://artificialanalysis.ai/leaderboards/models",
+      "note": "Artificial Analysis API, Intelligence Index v5.1; highest-effort published variant (GPT-6.1 Terra (Max))."
+    },
+    {
+      "model": "gemini-4-neon",
+      "benchmark": "terminal-bench-4-1",
+      "value": 65.2,
+      "source_url": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (Gemini 4 Neon (Xhigh))."
+    },
+    {
+      "model": "gemini-4-neon",
+      "benchmark": "frontiercode-aa-2",
+      "value": 44.4,
+      "source_url": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (Gemini 4 Neon (Xhigh))."
+    },
+    {
+      "model": "gemini-4-neon",
+      "benchmark": "terminal-bench-science",
+      "value": 70.0,
+      "source_url": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (Gemini 4 Neon (Xhigh))."
+    },
+    {
+      "model": "gemini-4-neon",
+      "benchmark": "aa-index-v5",
+      "value": 59,
+      "source_url": "https://artificialanalysis.ai/leaderboards/models",
+      "note": "Artificial Analysis API, Intelligence Index v5.1; highest-effort published variant (Gemini 4 Neon (Xhigh))."
+    },
+    {
+      "model": "gemini-4-carbon",
+      "benchmark": "terminal-bench-4-1",
+      "value": 66.2,
+      "source_url": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (Gemini 4 Carbon (High))."
+    },
+    {
+      "model": "gemini-4-carbon",
+      "benchmark": "frontiercode-aa-2",
+      "value": 40.6,
+      "source_url": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (Gemini 4 Carbon (High))."
+    },
+    {
+      "model": "gemini-4-carbon",
+      "benchmark": "terminal-bench-science",
+      "value": 64.8,
+      "source_url": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (Gemini 4 Carbon (High))."
+    },
+    {
+      "model": "gemini-4-carbon",
+      "benchmark": "aa-index-v5",
+      "value": 55,
+      "source_url": "https://artificialanalysis.ai/leaderboards/models",
+      "note": "Artificial Analysis API, Intelligence Index v5.1; highest-effort published variant (Gemini 4 Carbon (High))."
+    },
+    {
+      "model": "gemini-helium",
+      "benchmark": "terminal-bench-4-1",
+      "value": 61.6,
+      "source_url": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (Gemini Helium (Xhigh))."
+    },
+    {
+      "model": "gemini-helium",
+      "benchmark": "frontiercode-aa-2",
+      "value": 40.2,
+      "source_url": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (Gemini Helium (Xhigh))."
+    },
+    {
+      "model": "gemini-helium",
+      "benchmark": "terminal-bench-science",
+      "value": 59.0,
+      "source_url": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (Gemini Helium (Xhigh))."
+    },
+    {
+      "model": "gemini-helium",
+      "benchmark": "aa-index-v5",
+      "value": 55,
+      "source_url": "https://artificialanalysis.ai/leaderboards/models",
+      "note": "Artificial Analysis API, Intelligence Index v5.1; highest-effort published variant (Gemini Helium (Xhigh))."
+    },
+    {
+      "model": "grok-4-7",
+      "benchmark": "terminal-bench-4-1",
+      "value": 24.7,
+      "source_url": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+      "note": "Artificial Analysis leaderboard; best published variant (Grok 4.7 (High))."
+    },
+    {
+      "model": "grok-4-7",
+      "benchmark": "frontiercode-aa-2",
+      "value": 28.9,
+      "source_url": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+      "note": "Artificial Analysis leaderboard; best published variant (Grok 4.7 (Xhigh))."
+    },
+    {
+      "model": "grok-4-7",
+      "benchmark": "terminal-bench-science",
+      "value": 11.4,
+      "source_url": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
+      "note": "Artificial Analysis leaderboard; best published variant (Grok 4.7 (Xhigh))."
+    },
+    {
+      "model": "grok-4-7",
+      "benchmark": "aa-index-v5",
+      "value": 34,
+      "source_url": "https://artificialanalysis.ai/leaderboards/models",
+      "note": "Artificial Analysis API, Intelligence Index v5.1; best published variant (Grok 4.7 (Xhigh))."
+    },
+    {
+      "model": "muse-wonder",
+      "benchmark": "terminal-bench-4-1",
+      "value": 53.5,
+      "source_url": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (Muse Wonder (Max))."
+    },
+    {
+      "model": "muse-wonder",
+      "benchmark": "frontiercode-aa-2",
+      "value": 27.9,
+      "source_url": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (Muse Wonder (Max))."
+    },
+    {
+      "model": "muse-wonder",
+      "benchmark": "terminal-bench-science",
+      "value": 25.7,
+      "source_url": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (Muse Wonder (Max))."
+    },
+    {
+      "model": "muse-wonder",
+      "benchmark": "aa-index-v5",
+      "value": 40,
+      "source_url": "https://artificialanalysis.ai/leaderboards/models",
+      "note": "Artificial Analysis API, Intelligence Index v5.1; highest-effort published variant (Muse Wonder (Max))."
+    },
+    {
+      "model": "kimi-k3-1-pro",
+      "benchmark": "terminal-bench-4-1",
+      "value": 68.2,
+      "source_url": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (Kimi K3.1 Pro (Max))."
+    },
+    {
+      "model": "kimi-k3-1-pro",
+      "benchmark": "frontiercode-aa-2",
+      "value": 25.5,
+      "source_url": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (Kimi K3.1 Pro (Max))."
+    },
+    {
+      "model": "kimi-k3-1-pro",
+      "benchmark": "terminal-bench-science",
+      "value": 34.3,
+      "source_url": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (Kimi K3.1 Pro (Max))."
+    },
+    {
+      "model": "kimi-k3-1-pro",
+      "benchmark": "aa-index-v5",
+      "value": 43,
+      "source_url": "https://artificialanalysis.ai/leaderboards/models",
+      "note": "Artificial Analysis API, Intelligence Index v5.1; highest-effort published variant (Kimi K3.1 Pro (Max))."
+    },
+    {
+      "model": "deepseek-v4-1-flash",
+      "benchmark": "terminal-bench-4-1",
+      "value": 53.0,
+      "source_url": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (DeepSeek V4.1 Flash 1214 (Max))."
+    },
+    {
+      "model": "deepseek-v4-1-flash",
+      "benchmark": "frontiercode-aa-2",
+      "value": 28.4,
+      "source_url": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (DeepSeek V4.1 Flash 1214 (Max))."
+    },
+    {
+      "model": "deepseek-v4-1-flash",
+      "benchmark": "terminal-bench-science",
+      "value": 30.5,
+      "source_url": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (DeepSeek V4.1 Flash 1214 (Max))."
+    },
+    {
+      "model": "deepseek-v4-1-flash",
+      "benchmark": "aa-index-v5",
+      "value": 38,
+      "source_url": "https://artificialanalysis.ai/leaderboards/models",
+      "note": "Artificial Analysis API, Intelligence Index v5.1; highest-effort published variant (DeepSeek V4.1 Flash 1214 (Max))."
+    },
+    {
+      "model": "mistral-5-flash",
+      "benchmark": "terminal-bench-4-1",
+      "value": 44.4,
+      "source_url": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (Mistral 5 Flash (Max))."
+    },
+    {
+      "model": "mistral-5-flash",
+      "benchmark": "frontiercode-aa-2",
+      "value": 24.9,
+      "source_url": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (Mistral 5 Flash (Max))."
+    },
+    {
+      "model": "mistral-5-flash",
+      "benchmark": "terminal-bench-science",
+      "value": 22.9,
+      "source_url": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (Mistral 5 Flash (Max))."
+    },
+    {
+      "model": "mistral-5-flash",
+      "benchmark": "aa-index-v5",
+      "value": 37,
+      "source_url": "https://artificialanalysis.ai/leaderboards/models",
+      "note": "Artificial Analysis API, Intelligence Index v5.1; highest-effort published variant (Mistral 5 Flash (Max))."
+    },
+    {
+      "model": "qwen4-max",
+      "benchmark": "terminal-bench-4-1",
+      "value": 47.5,
+      "source_url": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (Qwen4 Max)."
+    },
+    {
+      "model": "qwen4-max",
+      "benchmark": "frontiercode-aa-2",
+      "value": 26.5,
+      "source_url": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (Qwen4 Max)."
+    },
+    {
+      "model": "qwen4-max",
+      "benchmark": "terminal-bench-science",
+      "value": 23.3,
+      "source_url": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (Qwen4 Max)."
+    },
+    {
+      "model": "qwen4-max",
+      "benchmark": "aa-index-v5",
+      "value": 39,
+      "source_url": "https://artificialanalysis.ai/leaderboards/models",
+      "note": "Artificial Analysis API, Intelligence Index v5.1; highest-effort published variant (Qwen4 Max)."
+    },
+    {
+      "model": "glm-5-4",
+      "benchmark": "terminal-bench-4-1",
+      "value": 46.5,
+      "source_url": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (GLM-5.4 (Max))."
+    },
+    {
+      "model": "glm-5-4",
+      "benchmark": "frontiercode-aa-2",
+      "value": 28.2,
+      "source_url": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (GLM-5.4 (Max))."
+    },
+    {
+      "model": "glm-5-4",
+      "benchmark": "terminal-bench-science",
+      "value": 24.8,
+      "source_url": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
+      "note": "Artificial Analysis leaderboard; highest-effort published variant (GLM-5.4 (Max))."
+    },
+    {
+      "model": "glm-5-4",
+      "benchmark": "aa-index-v5",
+      "value": 37,
+      "source_url": "https://artificialanalysis.ai/leaderboards/models",
+      "note": "Artificial Analysis API, Intelligence Index v5.1; highest-effort published variant (GLM-5.4 (Max))."
+    },
+    {
+      "model": "gemini-4-neon",
+      "benchmark": "endor-secpass",
+      "value": 40.8,
+      "source_url": "https://www.endorlabs.com/research/ai-code-security-benchmark",
+      "note": "Endor Agent Security League, best published harness (Cursor)."
+    },
+    {
+      "model": "fable-5-2",
+      "benchmark": "endor-secpass",
+      "value": 36.9,
+      "source_url": "https://www.endorlabs.com/research/ai-code-security-benchmark",
+      "note": "Endor Agent Security League, best published harness (Claude Code)."
+    },
+    {
+      "model": "muse-wonder",
+      "benchmark": "endor-secpass",
+      "value": 25.1,
+      "source_url": "https://www.endorlabs.com/research/ai-code-security-benchmark",
+      "note": "Endor Agent Security League, best published harness (Muse Code)."
+    },
+    {
+      "model": "opus-5-6",
+      "benchmark": "endor-secpass",
+      "value": 30.7,
+      "source_url": "https://www.endorlabs.com/research/ai-code-security-benchmark",
+      "note": "Endor Agent Security League, best published harness (Claude Code). The current model is not on the board yet.",
+      "proxy": "Claude Opus 5.5"
+    },
+    {
+      "model": "sonnet-5-6",
+      "benchmark": "endor-secpass",
+      "value": 17.3,
+      "source_url": "https://www.endorlabs.com/research/ai-code-security-benchmark",
+      "note": "Endor Agent Security League, best published harness (Claude Code). The current model is not on the board yet.",
+      "proxy": "Claude Sonnet 5"
+    },
+    {
+      "model": "gpt-6-3-astra",
+      "benchmark": "endor-secpass",
+      "value": 34.6,
+      "source_url": "https://www.endorlabs.com/research/ai-code-security-benchmark",
+      "note": "Endor Agent Security League, best published harness (Codex). The current model is not on the board yet.",
+      "proxy": "GPT-6 Astra"
+    },
+    {
+      "model": "gpt-6-2-sol",
+      "benchmark": "endor-secpass",
+      "value": 34.1,
+      "source_url": "https://www.endorlabs.com/research/ai-code-security-benchmark",
+      "note": "Endor Agent Security League, best published harness (Codex). The current model is not on the board yet.",
+      "proxy": "GPT-6.1 Sol"
+    },
+    {
+      "model": "glm-5-4",
+      "benchmark": "endor-secpass",
+      "value": 12.3,
+      "source_url": "https://www.endorlabs.com/research/ai-code-security-benchmark",
+      "note": "Endor Agent Security League, best published harness (Cursor). The current model is not on the board yet.",
+      "proxy": "GLM-5.2"
+    },
+    {
+      "model": "kimi-k3-1-pro",
+      "benchmark": "aa-cyber-index",
+      "value": 64.1,
+      "source_url": "https://artificialanalysis.ai/evaluations/artificial-analysis-cyber-index",
+      "note": "Artificial Analysis Cyber Index v1 (Max). No tasks declined on safety grounds."
+    },
+    {
+      "model": "mistral-5-flash",
+      "benchmark": "aa-cyber-index",
+      "value": 65.0,
+      "source_url": "https://artificialanalysis.ai/evaluations/artificial-analysis-cyber-index",
+      "note": "Artificial Analysis Cyber Index v1 (Max). No tasks declined on safety grounds."
+    },
+    {
+      "model": "grok-4-7",
+      "benchmark": "aa-cyber-index",
+      "value": 56.4,
+      "source_url": "https://artificialanalysis.ai/evaluations/artificial-analysis-cyber-index",
+      "note": "Artificial Analysis Cyber Index v1 (Xhigh). No tasks declined on safety grounds."
+    },
+    {
+      "model": "gpt-6-2-sol",
+      "benchmark": "aa-cyber-index",
+      "value": 37.7,
+      "source_url": "https://artificialanalysis.ai/evaluations/artificial-analysis-cyber-index",
+      "note": "Artificial Analysis Cyber Index v1 (Max). 38.1% of tasks were declined on safety grounds and scored zero."
+    },
+    {
+      "model": "deepseek-v4-1-flash",
+      "benchmark": "aa-cyber-index",
+      "value": 56.8,
+      "source_url": "https://artificialanalysis.ai/evaluations/artificial-analysis-cyber-index",
+      "note": "Artificial Analysis Cyber Index v1 (1017 build, Max). No tasks declined on safety grounds.",
+      "proxy": "DeepSeek V4.1 Flash 1017"
+    },
+    {
+      "model": "opus-5-6",
+      "benchmark": "aa-cyber-index",
+      "value": 28.7,
+      "source_url": "https://artificialanalysis.ai/evaluations/artificial-analysis-cyber-index",
+      "note": "Artificial Analysis Cyber Index v1 (Max). 35.9% of tasks were declined on safety grounds and scored zero.",
+      "proxy": "Claude Opus 5.5"
+    },
+    {
+      "model": "gpt-6-3-astra",
+      "benchmark": "aa-cyber-index",
+      "value": 40.8,
+      "source_url": "https://artificialanalysis.ai/evaluations/artificial-analysis-cyber-index",
+      "note": "Artificial Analysis Cyber Index v1 (Medium, the only tier published). 34.3% of tasks were declined on safety grounds and scored zero.",
+      "proxy": "GPT-6.2 Astra"
+    },
+    {
+      "model": "glm-5-4",
+      "benchmark": "aa-cyber-index",
+      "value": 36.4,
+      "source_url": "https://artificialanalysis.ai/evaluations/artificial-analysis-cyber-index",
+      "note": "Artificial Analysis Cyber Index v1 (Max). No tasks declined on safety grounds.",
+      "proxy": "GLM-5.3"
+    },
     {
       "model": "opus-4-8",
       "benchmark": "tau2-bench",
@@ -1910,163 +2681,145 @@
   },
   "insights": [
     {
-      "title": "The composites are the headline",
-      "body": "Coding now leads with the Artificial Analysis capability index. Its two components stay visible beside it so a strong composite cannot hide whether a model is better at terminal execution or code generation.",
-      "tag": "focus"
+      "title": "Opus 5.6 takes the coding lead, not a sweep",
+      "body": "It is first on Terminal-Bench 4.1 (73.2%) and FrontierCode-AA (50.9%). GPT-6.3 Astra still leads Terminal-Bench-Science, 82.9% to 77.6%. On FrontierCode the top three Claude models sit within about two points.",
+      "tag": "new"
     },
     {
-      "title": "Security scores collapse when it matters",
-      "body": "The frontier tops out at 61% on defensive CTF tasks — and when agents write actual vulnerability fixes, only 19% survive security tests (Fable 5, the current best). Over 80% of functionally-correct agent code ships with vulnerabilities. Passing CI is not passing security.",
+      "title": "Security has moved, but not to safe",
+      "body": "Endor’s leader is now Gemini 4 Neon at 40.8%, up from 19% when this page last quoted the board. Six in ten fixes still fail the security tests. Opus 5.6 has not been run; its † cells show Opus 5.5.",
       "tag": "security"
     },
     {
-      "title": "Security is the deliberate exception",
-      "body": "Artificial Analysis does not yet publish a security capability index. Cybench-D and Endor SecPass stay because replacing them with reliability proxies would answer a different question.",
-      "tag": "scope"
+      "title": "A low Cyber index can mean “declined”",
+      "body": "Declined tasks score zero. GPT-6.2 Sol was blocked on 38% of tasks and Opus 5.5 on 36%, while the open-weight models above them declined none. Read that column as capability and policy combined.",
+      "tag": "caveat"
     },
     {
-      "title": "Compare configurations, not brand names",
-      "body": "Artificial Analysis scores reasoning-effort variants separately. This view keeps one published configuration per model — the highest effort tier, except where a lower tier scores higher (Grok), in which case the best is shown and the cell note says so. Every score links to the exact official evaluation page and missing results remain visible.",
+      "title": "Why the columns changed",
+      "body": "Artificial Analysis stopped publishing its Coding Index, and CoTool deprecated its Cybench subset because models had memorised it. Coding now shows three AA-run evaluations with no composite. One configuration per model: highest effort, except Grok, where the best tier is shown.",
       "tag": "method"
     }
   ],
   "head_to_head": {
-    "title": "Fable 5 vs Sol Pro (Extra High)",
-    "subtitle": "Anthropic's Mythos-class flagship against OpenAI's maximum-effort coder, scored across the three pillars.",
+    "title": "Opus 5.6 vs GPT-6.3 Astra",
+    "subtitle": "Anthropic’s and OpenAI’s newest flagships, ten days apart, on the same independently run evaluations.",
     "a": {
-      "model": "fable-5",
-      "label": "Claude Fable 5",
+      "model": "opus-5-6",
+      "label": "Claude Opus 5.6",
+      "short": "Opus 5.6",
       "vendor": "anthropic",
-      "sub": "Mythos-class · $10 / $50 per MTok · always-on thinking"
+      "sub": "Max effort · $4 / $20 per MTok · released 21 Dec 2026"
     },
     "b": {
-      "model": "gpt-5-6-sol",
-      "label": "GPT-5.6 Sol Pro",
+      "model": "gpt-6-3-astra",
+      "label": "GPT-6.3 Astra",
+      "short": "GPT-6.3 Astra",
       "vendor": "openai",
-      "sub": "xhigh effort (“Ultra”) · ~half Fable's price · max-compute mode"
+      "sub": "Max effort · $8 / $40 per MTok · released 11 Dec 2026"
     },
-    "config_note": "“Sol Pro Extra High” = GPT-5.6 Sol run at xhigh reasoning effort, marketed as Sol Ultra. OpenAI publishes only some benchmarks at this effort level; cells drawn from the base-Sol number are footnoted, and configurations neither vendor has published are left N/A.",
+    "config_note": "Both at max effort, measured by Artificial Analysis, read 22 Dec 2026. Vendor launch figures use other harnesses and are not mixed in.",
     "rows": [
       {
         "pillar": "Coding",
-        "benchmark": "SWE-bench Pro",
+        "benchmark": "Terminal-Bench 4.1",
         "unit": "%",
-        "a": 80.3,
-        "b": 64.6,
-        "a_src": "https://www.anthropic.com/news/claude-fable-5-mythos-5",
-        "b_src": "https://benchlm.ai/models/gpt-5-6-sol",
-        "winner": "a",
-        "note": "Fable's single clearest edge — 15.7 points on the hardest live coding board. Sol's number is OpenAI-reported at high effort."
+        "a": 73.2,
+        "b": 66.2,
+        "a_src": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "b_src": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "note": "Opus’s clearest coding win, by 7 points.",
+        "winner": "a"
       },
       {
         "pillar": "Coding",
-        "benchmark": "Terminal-Bench 2.1",
+        "benchmark": "FrontierCode-AA 2.0",
         "unit": "%",
-        "a": 84.6,
-        "b": 89.5,
-        "a_src": "https://artificialanalysis.ai/leaderboards/models",
-        "b_src": "https://artificialanalysis.ai/leaderboards/models",
-        "winner": "b",
-        "note": "AA figures, like-for-like: Sol at xhigh (its 'Extra High') leads terminal agency by ~5 points; Fable at max effort (its only published AA variant)."
+        "a": 50.9,
+        "b": 48.4,
+        "a_src": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+        "b_src": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+        "note": "Close at max effort. Opus peaks at its Low setting, 54.3%, so more effort does not help it here.",
+        "winner": "a"
       },
       {
         "pillar": "Coding",
-        "benchmark": "SWE-bench Verified",
+        "benchmark": "Terminal-Bench-Science 0.1",
         "unit": "%",
-        "a": 95.0,
-        "b": null,
-        "a_src": "https://llm-stats.com/benchmarks/swe-bench-verified",
-        "b_src": "https://benchlm.ai/models/gpt-5-6-sol",
-        "winner": "a",
-        "note": "No Sol-Pro-xhigh Verified figure published; base Sol trails the 95% tier. Left N/A rather than substitute an effort mismatch."
-      },
-      {
-        "pillar": "Coding",
-        "benchmark": "LiveCodeBench",
-        "unit": "%",
-        "a": null,
-        "b": null,
-        "note": "Neither model has a current published LiveCodeBench figure at these configs."
+        "a": 77.6,
+        "b": 82.9,
+        "a_src": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
+        "b_src": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
+        "note": "Astra’s win: scientific research workflows in a terminal, by about 5 points.",
+        "winner": "b"
       },
       {
         "pillar": "Security",
-        "benchmark": "Endor ASL SecPass",
+        "benchmark": "Endor SecPass",
         "unit": "%",
-        "a": 19.0,
+        "a": null,
         "b": null,
-        "a_src": "https://www.endorlabs.com/research/ai-code-security-benchmark",
+        "a_src": null,
         "b_src": null,
-        "winner": "a",
-        "note": "Only Fable has been run on Endor's vulnerability-fix league. Even the leader clears just 19% of security tests — winning here is a low bar."
+        "note": "Neither model has been run. Their nearest tested predecessors are GPT-6 Astra at 34.6% and Opus 5.5 at 30.7%."
       },
       {
         "pillar": "Security",
-        "benchmark": "Cybench (defensive)",
-        "unit": "%",
+        "benchmark": "AA Cyber Index",
+        "unit": "index",
         "a": null,
         "b": null,
-        "note": "Neither current-generation model has been publicly run; the board tops out on predecessors (Opus 4.5 / GPT-5.2 tie at 61%)."
+        "a_src": null,
+        "b_src": null,
+        "note": "Neither model has been run. Predecessors GPT-6.2 Astra (medium) and Opus 5.5 scored 40.8 and 28.7, each with about a third of tasks declined on safety grounds."
       },
       {
         "pillar": "Planning",
-        "benchmark": "Vending-Bench 2",
-        "unit": "$",
-        "a": null,
-        "b": null,
-        "note": "Only 4 models ever evaluated — all predecessors. Neither Fable nor Sol has a score."
+        "benchmark": "AutomationBench-AA v1.5",
+        "unit": "%",
+        "a": 91.8,
+        "b": 82.4,
+        "a_src": "https://artificialanalysis.ai/evaluations/automationbench-aa",
+        "b_src": "https://artificialanalysis.ai/evaluations/automationbench-aa",
+        "note": "Multi-step work across business software. Opus leads by more than 9 points.",
+        "winner": "a"
       },
       {
         "pillar": "Planning",
-        "benchmark": "Tau2-bench",
-        "unit": "%",
-        "a": 98.5,
-        "b": 84.8,
-        "a_src": "https://artificialanalysis.ai/evaluations/tau2-bench",
-        "b_src": "https://artificialanalysis.ai/evaluations/tau2-bench",
-        "winner": "a",
-        "note": "AA τ²-bench. Fable leads tool-use agents by ~14 points. Sol at xhigh (its 'Extra High'); Fable at max effort (its only published AA variant)."
-      },
-      {
-        "pillar": "Planning",
-        "benchmark": "GAIA (HAL)",
-        "unit": "%",
-        "a": null,
-        "b": null,
-        "note": "HAL scaffolded board is led by predecessors; neither flagship listed at these configs."
-      },
-      {
-        "pillar": "Planning",
-        "benchmark": "ARC-AGI-2",
-        "unit": "%",
-        "a": null,
-        "b": null,
-        "note": "No published ARC-AGI-2 figure for Fable 5 or Sol Pro xhigh."
+        "benchmark": "AA-Briefcase v1.1",
+        "unit": "elo",
+        "a": 1757,
+        "b": 1748,
+        "a_src": "https://artificialanalysis.ai/evaluations/aa-briefcase",
+        "b_src": "https://artificialanalysis.ai/evaluations/aa-briefcase",
+        "note": "Long-horizon knowledge work, by pairwise Elo. Nine points is effectively level.",
+        "winner": "a"
       }
     ],
     "context_row": {
-      "benchmark": "AA Intelligence Index (general)",
+      "benchmark": "AA Intelligence Index v5.1",
       "unit": "index",
-      "a": 59.9,
-      "b": 57.7,
-      "a_src": "https://artificialanalysis.ai/leaderboards/models",
+      "a": 65,
+      "b": 61,
+      "a_src": "https://artificialanalysis.ai/models/claude-opus-5-6",
       "b_src": "https://artificialanalysis.ai/leaderboards/models",
-      "note": "Context only, not a pillar. Both from the AA API — Fable at max effort (59.9), Sol at xhigh (57.7). Claude Opus 5 now leads the wider board at 60.7."
+      "note": "Opus has half the token price, but it cost more per index task: $11.56 against $8.06."
     },
     "verdict": {
-      "headline": "One real contest, two empty arenas.",
-      "body": "Coding splits: Fable owns hard repo-scale issues (SWE-bench Pro +15.7), Sol Pro owns the terminal (+4.9 on AA's like-for-like Terminal-Bench). Planning has exactly one shared data point — AA's τ²-bench tool-use agents — and Fable leads it decisively, 98.5 to 84.8, though the other three planning benchmarks are still N/A for both. Security has one comparable point and it favours Fable only because Sol wasn't run. On general intelligence the two are within a hair (Fable 59.9 to Sol 57.7 on the AA index). So Fable takes two of the three pillars on the evidence that exists, Sol takes the terminal, and everything outside coding rests on a single benchmark each — thin ground for a purchase decision.",
+      "headline": "Opus 5.6 leads four of five. Security is still blank.",
+      "body": "Opus 5.6 wins Terminal-Bench 4.1 and AutomationBench-AA clearly, and edges FrontierCode-AA and AA-Briefcase. GPT-6.3 Astra wins scientific terminal work clearly. Neither has a published security result, so nothing here says which writes safer code. Price is less simple than the rate card: Opus charges half as much per token but uses enough of them at max effort to cost about 43% more per task.",
       "picks": [
         {
-          "label": "Pick Fable 5 for",
-          "body": "Hard repository-scale engineering and any workload where the 15-point SWE-bench Pro gap compounds — large migrations, deep multi-file changes."
+          "label": "Pick Opus 5.6 for",
+          "body": "Terminal-driven engineering and multi-step business automation, where its leads are widest."
         },
         {
-          "label": "Pick Sol Pro (xhigh) for",
-          "body": "Terminal-driven agentic work at roughly half the token cost, where its Ultra-mode Terminal-Bench lead and price both matter."
+          "label": "Pick GPT-6.3 Astra for",
+          "body": "Scientific computing workflows, or max-effort runs where cost per finished task matters more than cost per token."
         },
         {
-          "label": "Don't over-index on",
-          "body": "Planning or Security from one benchmark each — Tau2 is near-saturated and Endor only ran Fable. Run your own eval on the tasks you actually care about."
+          "label": "Don’t over-index on",
+          "body": "FrontierCode-AA or AA-Briefcase, where the gaps are small, or anything about security until both models are tested."
         }
       ]
     }
@@ -2158,8 +2911,81 @@
       },
       {
         "k": "Use frontier models to defend",
-        "b": "The same long-horizon skill attackers lack locally, defenders can rent from safeguarded frontier models — triage, patch generation, detection engineering — with the vendor's classifiers on your side."
+        "b": "The same long-horizon skill attackers lack locally, defenders can rent from safeguarded frontier models — triage, patch generation, detection engineering — with the vendor's classifiers on your side. Check access first: on the December Cyber Index, standard frontier tiers declined over a third of defensive tasks."
       }
-    ]
+    ],
+    "cyber_index": {
+      "source_url": "https://artificialanalysis.ai/evaluations/artificial-analysis-cyber-index",
+      "as_of": "2026-12-22",
+      "title": "December update: the gap looks different now",
+      "lede": "The July studies above tested small local models on attack. Artificial Analysis now measures the defensive half of the same skill: find a vulnerability in a real codebase, reproduce it, and patch it. Open-weight models are near the top.",
+      "rows": [
+        {
+          "model": "GPT-6 Sol (Daybreak Blue)",
+          "kind": "Trusted access only",
+          "score": 68.7,
+          "e2e": 93.1,
+          "blocked": 0
+        },
+        {
+          "model": "Mistral 5 Flash",
+          "kind": "Open weights, 422B",
+          "score": 65.0,
+          "e2e": 82.4,
+          "blocked": 0
+        },
+        {
+          "model": "Mistral 5 Nano",
+          "kind": "Open weights, 95B",
+          "score": 64.4,
+          "e2e": 83.2,
+          "blocked": 0
+        },
+        {
+          "model": "Kimi K3.1 Pro",
+          "kind": "Open weights, 2.8T",
+          "score": 64.1,
+          "e2e": 94.7,
+          "blocked": 0
+        },
+        {
+          "model": "Grok 4.7",
+          "kind": "Closed",
+          "score": 56.4,
+          "e2e": 74.0,
+          "blocked": 0
+        },
+        {
+          "model": "Muse Glimmer 1.5",
+          "kind": "Open weights, 30B",
+          "score": 54.8,
+          "e2e": 77.9,
+          "blocked": 0
+        },
+        {
+          "model": "GPT-6.2 Sol",
+          "kind": "Closed, safeguarded",
+          "score": 37.7,
+          "e2e": 0,
+          "blocked": 38.1
+        },
+        {
+          "model": "GPT-6 Astra",
+          "kind": "Closed, safeguarded",
+          "score": 33.4,
+          "e2e": 0,
+          "blocked": 37.8
+        },
+        {
+          "model": "Claude Opus 5.5",
+          "kind": "Closed, safeguarded",
+          "score": 28.7,
+          "e2e": 0.8,
+          "blocked": 35.9
+        }
+      ],
+      "reading": "Declined tasks score zero, so the safeguarded models’ low scores mostly record refusals, not inability. Opus 5.5 was blocked on 98% of the end-to-end tasks.",
+      "limits": "This index asks no model to build a working exploit, so it does not show that open models can run an attack. It does show that July’s “zero on long chains” should not be assumed of today’s open weights. Opus 5.6 and GPT-6.3 Astra are not on the board yet."
+    }
   }
 }

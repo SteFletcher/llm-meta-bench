@@ -22,7 +22,6 @@ stale — the site always renders the last known-good data.
 from __future__ import annotations
 
 import argparse
-import html as html_lib
 import json
 import os
 import re
@@ -71,6 +70,25 @@ MODEL_ALIASES = {
     "glm-5.3": "glm-5-3",
     "qwen3.8 max": "qwen-3-8-max",
     "muse spark 1.3": "muse-spark-1-3",
+    "claude opus 5.6": "opus-5-6",
+    "claude fable 5.2": "fable-5-2",
+    "claude sonnet 5.6": "sonnet-5-6",
+    "claude haiku 5.5": "haiku-5-5",
+    "gpt-6.3 astra": "gpt-6-3-astra",
+    "gpt-6.2 sol": "gpt-6-2-sol",
+    "gpt-6.1 terra": "gpt-6-1-terra",
+    "gemini 4 neon": "gemini-4-neon",
+    "gemini 4 carbon": "gemini-4-carbon",
+    "gemini helium": "gemini-helium",
+    "grok 4.7": "grok-4-7",
+    "muse wonder": "muse-wonder",
+    # Separate product; listed so the prefix match does not fold it into Muse Wonder.
+    "muse wonder full": "muse-wonder-full",
+    "kimi k3.1 pro": "kimi-k3-1-pro",
+    "deepseek v4.1 flash": "deepseek-v4-1-flash",
+    "mistral 5 flash": "mistral-5-flash",
+    "qwen4 max": "qwen4-max",
+    "glm-5.4": "glm-5-4",
 }
 
 
@@ -105,34 +123,13 @@ def set_score(data: dict, model: str, benchmark: str, value: float, note: str | 
 # Adapters — each returns the number of scores it updated, or raises.
 # --------------------------------------------------------------------------
 
-# Benchmarks sourced from the Artificial Analysis API — our benchmark id ->
-# (AA `evaluations` field name, citation URL). The capability-index pages also
-# publish machine-readable JSON-LD; those are refreshed below for headline
-# metrics not exposed by the legacy API endpoint used by this project.
+# The free V2 API returns headline indices only. AA retired /api/v2/data/* on
+# 2026-11-04 along with its Coding and Agentic indices. Component evaluations
+# (Terminal-Bench 4.1, FrontierCode-AA, Terminal-Bench-Science) and the Cyber
+# Index are entered by hand from the public pages, each with its own source_url.
+AA_API_URL = "https://artificialanalysis.ai/api/v2/language/models/free"
 AA_MODELS_URL = "https://artificialanalysis.ai/leaderboards/models"
-AA_EVAL_MAP = {
-    "tau2-bench": ("tau2", "https://artificialanalysis.ai/evaluations/tau2-bench"),
-    "tau3-banking": ("tau_banking", "https://artificialanalysis.ai/evaluations/tau3-banking"),
-    "aa-coding-index": ("artificial_analysis_coding_index", AA_MODELS_URL),
-    "terminal-bench": ("terminalbench_v2_1", "https://artificialanalysis.ai/evaluations/terminalbench-v2-1"),
-    "scicode": ("scicode", "https://artificialanalysis.ai/evaluations/scicode"),
-    "aa-index": ("artificial_analysis_intelligence_index", AA_MODELS_URL),
-    "gpqa-diamond": ("gpqa", AA_MODELS_URL),
-    "hle": ("hle", AA_MODELS_URL),
-}
-
-AA_JSON_LD_MAP = {
-    "aa-agentic-index": {
-        "url": "https://artificialanalysis.ai/models/capabilities/agentic/",
-        "dataset": "Artificial Analysis Agentic Index",
-        "field": "score",
-    },
-    "gdpval-aa": {
-        "url": "https://artificialanalysis.ai/evaluations/gdpval-aa",
-        "dataset": "GDPval-AA v2 Leaderboard",
-        "field": "gdpvalAaElo",
-    },
-}
+AA_INDEX_MAJOR = 5  # aa-index-v5 only holds v5.x values
 
 # AA lists each model at several reasoning-effort tiers with different scores.
 # We compare models at their strongest published configuration, so we pick the
@@ -143,7 +140,7 @@ AA_EFFORT_ORDER = ["max", "xhigh", "x-high", "high", "medium", "low", "minimal",
 # "strongest published configuration". Grok 4.6's `high` beats its `xhigh` on every
 # eval but HLE, so the default rule reports it below what xAI actually publishes.
 # These take the best-scoring variant per eval instead; the per-cell note says so.
-AA_BEST_VARIANT_MODELS = {"grok-4-6", "grok-4-5"}
+AA_BEST_VARIANT_MODELS = {"grok-4-7", "grok-4-6", "grok-4-5"}
 
 
 def _aa_effort_rank(name: str) -> int:
@@ -154,14 +151,6 @@ def _aa_effort_rank(name: str) -> int:
         if kw != "default" and kw in n:
             return i
     return AA_EFFORT_ORDER.index("default")
-
-
-def _aa_effort_label(name: str) -> str:
-    n = name.lower()
-    for kw in AA_EFFORT_ORDER:
-        if kw in n:
-            return kw
-    return "default"
 
 
 def _aa_model_id(name: str) -> str | None:
@@ -183,82 +172,39 @@ def _pin_score_origin(data: dict, model: str, benchmark: str, url: str) -> None:
             return
 
 
-def _aa_json_ld_dataset(url: str, dataset_name: str) -> list[dict]:
-    page = fetch(url)
-    pattern = r'<script type="application/ld\+json">(.*?)</script>'
-    for raw in re.findall(pattern, page, re.S):
-        try:
-            payload = json.loads(html_lib.unescape(raw))
-        except json.JSONDecodeError:
-            continue
-        if payload.get("@type") == "Dataset" and payload.get("name") == dataset_name:
-            return payload.get("data", [])
-    raise RuntimeError(f"Artificial Analysis JSON-LD dataset not found: {dataset_name}")
-
-
-def _aa_json_ld_value(row: dict, field: str) -> float | None:
-    raw = row.get(field)
-    if field == "gdpvalAaElo":
-        raw = next((item.get("value") for item in (raw or []) if item.get("name") == "mid"), None)
-    return float(raw) if raw is not None else None
-
-
 def refresh_artificial_analysis(data: dict) -> int:
-    """Pull AA API evaluations plus public capability-index JSON-LD datasets."""
+    """Pull the Intelligence Index for current models from the free V2 API."""
     key = os.environ.get("AA_API_KEY")
     if not key:
         raise RuntimeError("AA_API_KEY not set — skipping (get one at artificialanalysis.ai)")
-    body = fetch(
-        "https://artificialanalysis.ai/api/v2/data/llms/models",
-        headers={"x-api-key": key},
-    )
-    payload = json.loads(body)
 
-    # group AA's per-effort variants under our canonical model ids
+    current = {m["id"] for m in data["models"] if not m.get("retired")}
+    field = "artificial_analysis_intelligence_index"
     groups: dict[str, list] = {}
-    for entry in payload.get("data", []):
-        mid = _aa_model_id(entry.get("name", ""))
-        if mid:
-            groups.setdefault(mid, []).append(entry)
+    page, total = 1, 1
+    while page <= total:
+        payload = json.loads(fetch(f"{AA_API_URL}?page={page}", headers={"x-api-key": key}))
+        version = payload.get("intelligence_index_version")
+        if int(float(version or 0)) != AA_INDEX_MAJOR:
+            raise RuntimeError(f"Intelligence Index is now v{version}; aa-index-v5 needs a new benchmark id")
+        total = payload["pagination"]["total_pages"]
+        for entry in payload["data"]:
+            mid = _aa_model_id(entry.get("name", ""))
+            if mid in current and (entry.get("evaluations") or {}).get(field) is not None:
+                groups.setdefault(mid, []).append(entry)
+        page += 1
 
-    updated = 0
     for mid, variants in groups.items():
-        for bench_id, (field, url) in AA_EVAL_MAP.items():
-            have = [v for v in variants if (v.get("evaluations") or {}).get(field) is not None]
-            if not have:
-                continue
-            if mid in AA_BEST_VARIANT_MODELS:
-                best = max(have, key=lambda v: float(v["evaluations"][field]))
-                rule = "best published variant"
-            else:
-                best = min(have, key=lambda v: _aa_effort_rank(v["name"]))
-                rule = "highest-effort published variant"
-            raw = float(best["evaluations"][field])
-            if raw <= 1.0:  # AA reports pass-rate evals (tau2) as 0–1 fractions
-                raw *= 100.0
-            note = f"Artificial Analysis API; {rule} ({_aa_effort_label(best['name'])})."
-            set_score(data, mid, bench_id, round(raw, 1), note=note)
-            _pin_score_origin(data, mid, bench_id, url)
-            updated += 1
-
-    for bench_id, config in AA_JSON_LD_MAP.items():
-        # One retired page must not discard the API evals collected above.
-        try:
-            rows = _aa_json_ld_dataset(config["url"], config["dataset"])
-        except Exception as exc:  # noqa: BLE001 - per-dataset isolation
-            log(f"artificial-analysis: {bench_id} dataset unavailable ({exc}) — keeping existing values")
-            continue
-        for row in rows:
-            mid = _aa_model_id(row.get("label", ""))
-            value = _aa_json_ld_value(row, config["field"])
-            if not mid or value is None:
-                continue
-            label = row.get("label", "")
-            note = f"Artificial Analysis official leaderboard; published configuration: {label}."
-            set_score(data, mid, bench_id, round(value, 1), note=note)
-            _pin_score_origin(data, mid, bench_id, config["url"])
-            updated += 1
-    return updated
+        if mid in AA_BEST_VARIANT_MODELS:
+            best, rule = max(variants, key=lambda v: v["evaluations"][field]), "best published variant"
+        else:
+            best, rule = min(variants, key=lambda v: _aa_effort_rank(v["name"])), "highest-effort published variant"
+        note = f"Artificial Analysis API, Intelligence Index v{version}; {rule} ({best['name']})."
+        set_score(data, mid, "aa-index-v5", best["evaluations"][field], note=note)
+        _pin_score_origin(data, mid, "aa-index-v5", AA_MODELS_URL)
+    if not groups:
+        raise RuntimeError("no current models found in the API response")
+    return len(groups)
 
 
 def refresh_lmarena(data: dict) -> int:
@@ -370,7 +316,7 @@ def refresh_livebench(data: dict) -> int:
     return updated
 
 
-# Manual-only sources: Terminal-Bench, HLE, and the Endor Labs study have no
+# Manual-only sources: AA component evaluations, HLE, and the Endor Labs study have no
 # stable machine-readable feed. Update data/benchmarks.json by hand and re-run
 # with --offline to re-inject.
 ADAPTERS = {

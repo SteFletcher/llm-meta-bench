@@ -196,6 +196,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span id="cfg-note"></span>
     <nav>
       <a id="back-link" href="./solar-benchmark.html">← Scoring + full assessment</a>
+      <a href="./opus56-vs-gpt6.html">Newer: Opus 5.6 vs GPT-6 Astra</a>
       <a href="./fable-vs-fable.html">Fable 5 → Fable 5.1</a>
       <a href="./solar-field.html">Intent-loss gallery</a>
       <a href="./solar.html">Top-three Earth comparison</a>
@@ -211,7 +212,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script id="solar-h2h-data" type="application/json">
 {
   "title": "Fable 5.1 vs GPT-6 Astra",
-  "subtitle": "Two current frontier models, the same 3,000-word Solar System brief, one repository each. Both builds were started, driven and screenshotted side by side, and scored against the Solar Bench rubric.",
+  "subtitle": "Two September 2026 frontier models, the same 3,000-word Solar System brief, one repository each. Both builds were started, driven and screenshotted side by side, and scored against the Solar Bench rubric.",
   "config_note": "Solar Bench · both builds re-run 9 Sep 2026 · commit e2409bd in each repo",
   "a": { "label": "Claude Fable 5.1", "sub": "fable51-solar-demo · Three.js r185 on WebGPU (TSL) · 75 source files, 11.5k lines · 43 bodies", "explicit": 77.5, "intent": 45 },
   "b": { "label": "GPT-6 Astra", "sub": "gpt6-solar-demo · Three.js r185 on WebGPU (TSL) · 25 source files, 5.4k lines · 37 bodies", "explicit": 76.5, "intent": 48 },
@@ -340,8 +341,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var bSum = axis.rows.reduce(function (t, r) { return t + r.b; }, 0);
 
     var html = '<div class="section-head"><span class="p">Axis</span><h2>' + axis.name + "</h2></div>";
-    html += '<p class="p-note">' + axis.note + " Fable 5.1 is ahead on " + wins +
-      ", behind on " + losses + ", level on " + (axis.rows.length - wins - losses) +
+    html += '<p class="p-note">' + axis.note + " Fable 5.1 is ahead on " + losses +
+      ", behind on " + wins + ", level on " + (axis.rows.length - wins - losses) +
       ". Axis total " + aSum + " &rarr; " + bSum + ".</p>";
 
     html += '<div class="cmp">';

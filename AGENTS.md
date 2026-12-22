@@ -4,19 +4,20 @@ This project aggregates LLM benchmark scores across major public leaderboards in
 
 ## Project Overview
 
-The llm-meta-bench project provides a unified view of LLM performance across three main domains:
-- **Planning**: Tau2-bench, Vending-Bench 2, GAIA, ARC-AGI-2
-- **Security**: Cybench defensive and Endor SecPass
-- **Coding**: SWE-bench Pro/Verified, Terminal-Bench, LiveCodeBench
+The llm-meta-bench project provides a unified view of LLM performance across two displayed domains:
+- **Security**: Endor SecPass and the Artificial Analysis Cyber Index
+- **Coding**: Terminal-Bench 4.1, FrontierCode-AA 2.0, Terminal-Bench-Science 0.1
+
+It also hosts the Solar Bench pages, which compare builds of one identical brief.
 
 ## Key Files and Structure
 
 ```
 data/benchmarks.json     # Canonical data store (sources, models, pillars, scores, insights)
 scripts/refresh_data.py  # Refresh script — fetches sources, merges, re-injects
-site/index.html          # PRIMARY: Planning / Security / Coding comparison (single slide)
+site/index.html          # PRIMARY: Security / Coding comparison (single slide)
 site/methodology.html    # How each pillar is scored, benchmark by benchmark
-site/headtohead.html     # Fable 5 vs Sol Pro (Extra High) across the 3 pillars
+site/headtohead.html     # Opus 5.6 vs GPT-6.3 Astra across 3 pillars
 site/underworld.html     # Risk assessment: uncensored open-weight LLMs vs frontier attack capability
 ```
 
@@ -26,7 +27,7 @@ The core data is stored in `data/benchmarks.json` which contains:
 - **Sources**: Benchmark providers with their URLs and methods
 - **Vendors**: Model creators (Anthropic, OpenAI, Google, etc.)
 - **Models**: Specific LLMs being compared with vendor affiliations
-- **Pillars**: The three main categories (Planning, Security, Coding)
+- **Pillars**: The displayed categories (Security, Coding)
 - **Benchmarks**: Individual tests within each pillar
 - **Scores**: Actual performance data with source URLs and notes
 
@@ -53,7 +54,7 @@ python3 scripts/refresh_data.py --only swebench,lmarena
 ## Documentation
 
 - [Methodology](site/methodology.html) - Detailed explanation of how benchmarks are scored
-- [Head-to-Head Comparison](site/headtohead.html) - Claude Fable 5 vs GPT-5.6 Sol Pro
+- [Head-to-Head Comparison](site/headtohead.html) - Claude Opus 5.6 vs GPT-6.3 Astra
 - [Underworld Risk Assessment](site/underworld.html) - Risk assessment of uncensored models
 
 ## Development Notes
@@ -69,14 +70,14 @@ The project is designed to be fully self-contained, making it easy to work with 
 - Artificial Analysis API (requires AA_API_KEY)
 - LMArena (Chatbot Arena) - Crowd-sourced pairwise Elo
 - SWE-bench Verified/Pro - Human-reviewed GitHub issues
-- Terminal-Bench 2.1 - Agentic terminal task benchmark
+- Terminal-Bench 4.1 (via Artificial Analysis, entered by hand) - Agentic terminal task benchmark
 - LiveBench/LiveCodeBench - Contamination-resistant rolling releases
 - Humanity's Last Exam (Scale/CAIS) - Frontier academic knowledge
 - Endor Labs Agent Security League - Real-world vulnerability-fix tasks
 - Tau2-bench (Sierra, via Artificial Analysis) - Multi-turn tool-use agents
 - Vending-Bench 2 (Andon Labs) - Simulated year running a vending business
 - GAIA (Princeton HAL) - General assistant tasks in the HAL scaffold
-- Cybench defensive subset (CoTool) - Defensive tasks from professional CTF challenges
+- Artificial Analysis Cyber Index (entered by hand) - Finding, reproducing and patching vulnerabilities
 
 ## Implementation Details
 
@@ -89,9 +90,9 @@ The refresh script (`scripts/refresh_data.py`) is designed to be robust:
 ## Website Pages
 
 All HTML pages are designed to be self-contained:
-- `index.html`: Main comparison page showing the three pillars (Planning, Security, Coding)
+- `index.html`: Main comparison page showing the two pillars (Security, Coding)
 - `methodology.html`: Detailed explanation of how each benchmark is scored
-- `headtohead.html`: Head-to-head comparison between Claude Fable 5 and GPT-5.6 Sol Pro
+- `headtohead.html`: Head-to-head comparison between Claude Opus 5.6 and GPT-6.3 Astra
 - `underworld.html`: Risk assessment of uncensored open-weight LLMs vs frontier attack capability
 
 Each page includes the JSON data inline in a `<script id="benchmark-data" type="application/json">` block, making them work as local files or hosted artifacts with no runtime fetches.

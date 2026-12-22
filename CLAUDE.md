@@ -4,18 +4,18 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A static, data-driven report aggregating LLM benchmark scores across three pillars — **Planning**, **Security**, **Coding** — for a fixed set of ~12 frontier models. It is four self-contained HTML pages plus a Python refresh script, deployed to GitHub Pages. There is no build step, no framework, no dependencies beyond the Python standard library.
+A static, data-driven report aggregating LLM benchmark scores across two displayed pillars — **Security** and **Coding** — for the current frontier models, plus the Solar Bench build comparison. It is a set of self-contained HTML pages plus a Python refresh script, deployed to GitHub Pages. There is no build step, no framework, no dependencies beyond the Python standard library.
 
 Live site: <https://stefletcher.github.io/llm-meta-bench/>
 
 ## The one architectural rule that governs everything
 
-**`data/benchmarks.json` is the single source of truth. The HTML pages are self-contained snapshots of it.** Each page in `site/` carries the entire dataset inlined in a `<script id="benchmark-data" type="application/json">…</script>` block and renders it client-side with vanilla JS — no runtime fetches, so the pages work as local files or hosted artifacts.
+**`data/benchmarks.json` is the single source of truth. The scoreboard pages are self-contained snapshots of it.** `index.html`, `headtohead.html` and `underworld.html` each carry the entire dataset inlined in a `<script id="benchmark-data" type="application/json">…</script>` block and renders it client-side with vanilla JS — no runtime fetches, so the pages work as local files or hosted artifacts.
 
 Because of this, **never hand-edit the JSON inside an HTML file.** The workflow is always:
 
 1. Edit `data/benchmarks.json`.
-2. Run `python3 scripts/refresh_data.py --offline` — this re-injects the JSON into all four pages via a regex on the `benchmark-data` anchor (`INJECT_RE` in the script).
+2. Run `python3 scripts/refresh_data.py --offline` — this re-injects the JSON into those three pages via a regex on the `benchmark-data` anchor (`INJECT_RE` in the script).
 3. Then commit both the JSON and the regenerated HTML.
 
 Editing a page's inlined JSON directly will be silently overwritten on the next refresh, and the pages will disagree with each other. If you change page *markup/logic* (not data), edit the HTML and still run `--offline` afterward so the data block stays current.
@@ -48,10 +48,10 @@ Deploy is automatic: pushing to `main` triggers `.github/workflows/deploy-pages.
 
 Understanding this relational shape is prerequisite to any data change:
 
-- **`models`** — the fixed comparison set; each has an `id`, display `name`, and `vendor`.
+- **`models`** — the fixed comparison set; each has an `id`, display `name`, and `vendor`. Superseded models carry `retired: true`: kept in the file, hidden on `index.html`.
 - **`vendors`** — model creators; drive the per-vendor chart colors.
 - **`benchmarks`** — individual tests; each has an `id`, `unit` (`%`, `$`, `elo`, `index`), and a fallback `url`.
-- **`pillars`** — the three groups; each lists its member benchmark ids and a `flagship` benchmark (the one charted on the primary page).
+- **`pillars`** — the displayed groups; each lists its member benchmark ids and a `flagship` benchmark (the one charted on the primary page).
 - **`scores`** — the cells: `{model, benchmark, value, source_url, note?, proxy?}`. This is what you edit most.
 - **`head_to_head`** and **`risk`** — bespoke datasets consumed only by `headtohead.html` and `underworld.html` respectively (not part of the pillar/matrix structure).
 
@@ -66,24 +66,25 @@ Understanding this relational shape is prerequisite to any data change:
 
 `ADAPTERS` maps a source id to a function `fn(data) -> int` (count of updated cells). Each adapter mutates `data["scores"]` in place via `set_score(...)`. **Failures are swallowed per-adapter**: on exception the source is marked `stale` (rendered as a dashed chip in the UI) and last-known-good values are kept — so a single broken scraper never blanks the report.
 
-**Artificial Analysis is the primary, preferred source.** It is the only adapter that pulls many benchmarks from one authoritative API. Key mechanics:
+**Artificial Analysis is the primary, preferred source.** The adapter reads the free V2 API (`/api/v2/language/models/free`, paginated, 100 requests a day), which returns only headline indices. Key mechanics:
 
-- `AA_EVAL_MAP` maps our benchmark id → the AA `evaluations` field name. To source a new benchmark from AA, add a row here — that's the whole change.
-- AA lists each model at multiple reasoning-effort tiers (names carry suffixes like `Claude Opus 4.8 (Adaptive Reasoning, Max Effort)` or `GPT-5.6 Sol (xhigh)`). `_aa_model_id` strips the suffix to match our canonical id; the adapter then picks the **highest-effort variant** (`AA_EFFORT_ORDER`) that actually carries the eval.
-- AA pass-rate evals come back as 0–1 fractions and are normalized to percent.
-- Only benchmarks AA actually publishes for our set belong in the map. LiveCodeBench is deliberately excluded (AA returns none for our models); SWE-bench, Cybench, Endor, Vending-Bench, GAIA, ARC-AGI-2 and LMArena are not AA evals at all.
+- It updates `aa-index-v5` for models that are not `retired`, and raises (marking the source stale) if the index moves to a new major version, so versions are never mixed in one column.
+- AA lists each model at multiple reasoning-effort tiers. `_aa_model_id` strips the suffix; the adapter picks the **highest-effort variant** (`AA_EFFORT_ORDER`), except for `AA_BEST_VARIANT_MODELS`.
+- Name matching is by prefix. When two products share a prefix, alias both (see Muse Wonder and Muse Wonder Full).
+- Terminal-Bench 4.1, FrontierCode-AA, Terminal-Bench-Science and the Cyber Index are entered by hand from AA's public pages, applying the same effort rule.
 
 **Model name matching:** `MODEL_ALIASES` maps upstream display names → our canonical model ids; `canonical_model()` is the entry point for the non-AA adapters, `_aa_model_id()` for AA (which additionally handles effort suffixes).
 
-**Manual-only sources:** Terminal-Bench blogs, Cybench, Vending-Bench, GAIA, ARC-AGI-2, Endor, and llm-stats aggregations have no machine feed. Their JS-rendered leaderboards can't be scraped, so those scores are hand-entered in the JSON with per-cell `source_url`s and refreshed with `--offline`.
+**Manual-only sources:** AA component evaluations, Vending-Bench, GAIA, ARC-AGI-2, Endor, and llm-stats aggregations have no machine feed. Their JS-rendered leaderboards can't be scraped, so those scores are hand-entered in the JSON with per-cell `source_url`s and refreshed with `--offline`.
 
 ## Sourcing strategy (why some pillars use multiple sites)
 
 The goal is one consistent source per pillar; the README's "Data sourcing per pillar" section is the authoritative writeup, but in short:
 
-- **Coding** is single-sourced from the AA API for Terminal-Bench (the flagship); SWE-bench stays on its own leaderboards (not an AA eval).
-- **Planning** uses three sources by necessity: Tau2 (AA API), Vending-Bench 2 + ARC-AGI-2 (consolidated onto llm-stats.com), and GAIA (Princeton HAL — its scores are only meaningful inside a named scaffold and can't be pooled).
-- **Security** intentionally uses two references answering different questions: Cybench (capability) and Endor SecPass (whether generated code is secure). No single site covers both.
+- **Coding** is single-sourced from Artificial Analysis: Terminal-Bench 4.1 (the flagship), FrontierCode-AA 2.0 and Terminal-Bench-Science 0.1.
+- **Security** uses two references answering different questions: Endor SecPass (are its fixes secure) and the AA Cyber Index (can it find, reproduce and patch vulnerabilities; declined tasks score zero).
+- **Planning** is not displayed on the overview; it appears only in the head to head.
+- **Solar Bench pages** hold their own hand-authored scores. A build's 26 scores must match everywhere they appear: `solar-benchmark.html`, `solar-field.html`, `solar.html` and the solar head to heads.
 
 When adding or moving data, preserve this per-pillar consistency and update the rationale in `README.md` if the source set changes.
 
